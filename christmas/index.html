@@ -14,15 +14,48 @@
 <link rel="stylesheet" href="../assets/site.css?v=4">
 <style>
   .back { margin-bottom: 16px; }
-  .hero { display: grid; gap: 18px; }
-  .when { display: grid; gap: 12px; }
-  .when .big { font-family: var(--serif); font-size: clamp(26px, 4.4vw, 36px); color: var(--black); font-weight: 900; line-height: 1.15; }
-  .tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-  .tally div { background: var(--well) padding-box, var(--metal) border-box; border: 3px solid transparent; color: var(--pale); border-radius: 16px; padding: 12px; text-align: center; }
-  .tally b { display: block; font-family: var(--serif); font-size: 38px; color: var(--gold); line-height: 1; }
-  .tally span { font-size: 15px; }
+  .hello { text-align: center; display: grid; gap: 6px; margin-bottom: 22px; }
+  .hello .script { font-size: clamp(50px, 10vw, 86px); line-height: 1; }
+  .hello h1 { font-size: clamp(30px, 5.6vw, 48px); }
+  .hello p { margin: 6px auto 0; max-width: 640px; font-size: 20px; font-weight: 600; }
 
-  .fam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  /* The two parties */
+  .parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .party { border-radius: 26px; overflow: hidden; border: 4px solid transparent; box-shadow: 0 18px 40px rgba(26,24,24,.4); color: var(--pale); scroll-margin-top: 16px; }
+  .party.north { background: linear-gradient(180deg, #17402a 0%, #0d2617 100%) padding-box, var(--metal) border-box; }
+  .party.south { background: linear-gradient(180deg, #5c0a17 0%, #2a050b 100%) padding-box, var(--metal) border-box; }
+  .party.south .body { background-image: radial-gradient(circle at 1px 1px, rgba(227,191,121,.08) 1px, transparent 0); background-size: 18px 18px; }
+  .party .pic { aspect-ratio: 16 / 10; overflow: hidden; background: #000; border-bottom: 3px solid var(--gold); }
+  .party .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .party .body { padding: 18px 20px 22px; display: grid; gap: 10px; }
+  .party .tag { justify-self: start; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; border-radius: 999px; padding: 5px 14px; color: var(--black); background: var(--metal-soft); }
+  .party h2 { font-size: clamp(30px, 4.4vw, 40px); }
+  .party .host { margin: 0; font-size: 21px; font-weight: 700; color: #fff; }
+  .party .addr { margin: 0; font-size: 21px; line-height: 1.35; }
+  .party .addr a { color: var(--gold-hi); font-weight: 700; }
+  .party .when { margin: 0; font-weight: 800; font-size: 19px; color: var(--gold); }
+  .party .row .btn { flex: 1 1 200px; }
+  .ptally { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+  .ptally div { background: rgba(0,0,0,.35); border: 2px solid rgba(227,191,121,.5); border-radius: 14px; padding: 8px 4px; text-align: center; }
+  .ptally b { display: block; font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--gold); font-variant-numeric: lining-nums; }
+  .ptally span { font-size: 13px; font-weight: 700; }
+  .who { background: rgba(0,0,0,.3); border-radius: 16px; border: 2px solid rgba(227,191,121,.4); }
+  .who summary { cursor: pointer; padding: 12px 16px; font-weight: 800; color: var(--gold); font-size: 18px; list-style-position: inside; }
+  .who ul { list-style: none; margin: 0; padding: 0 16px 14px; display: grid; gap: 8px; }
+  .who li { border-top: 1px solid rgba(227,191,121,.25); padding-top: 8px; font-size: 17px; line-height: 1.35; }
+  .who li b { color: #fff; }
+  .who li .dish { display: block; color: var(--gold-soft); }
+  .who li .t { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; margin-left: 6px; background: var(--metal-soft); color: var(--black); vertical-align: 2px; }
+  .who .none { padding: 0 16px 14px; margin: 0; font-size: 17px; }
+
+  .elephant { display: flex; gap: 14px; align-items: center; justify-content: center; margin-top: 22px; background: var(--redgrad) padding-box, var(--metal) border-box; border: 3px solid transparent; color: #fff; border-radius: 18px; padding: 14px 18px; font-weight: 800; font-size: 20px; text-align: left; }
+  .elephant .e { font-size: 34px; }
+
+  .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+  .how div { background: var(--paper) padding-box, var(--metal) border-box; border: 3px solid transparent; border-radius: 18px; padding: 14px 16px; font-weight: 700; display: flex; gap: 12px; align-items: center; }
+  .how b { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--redgrad); color: #fff; font-family: var(--serif); font-size: 24px; }
+
+  .fam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
   .fam {
     display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left;
     background: var(--paper) padding-box, var(--metal) border-box; border: 3px solid transparent; border-radius: 18px; padding: 16px 18px;
@@ -30,47 +63,44 @@
   }
   .fam:hover { background: #fff; }
   .fam .nm { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--black); line-height: 1.1; }
-  .chip { font-size: 15px; font-weight: 800; border-radius: 999px; padding: 3px 12px; background: var(--gold); color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 14px; font-weight: 800; border-radius: 999px; padding: 3px 12px; background: var(--gold); color: var(--ink); }
   .chip.yes { background: var(--ok); color: #fff; }
   .chip.maybe { background: var(--gold); color: var(--ink); }
+  .chip.stopby { background: #24527a; color: #fff; }
   .chip.no { background: #8b8b8b; color: #fff; }
+  .chip.host { background: var(--black); color: var(--gold); }
   .chip.todo { background: var(--redgrad); color: #fff; }
 
-  .slide-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--gold-soft); }
-  .cover { position: relative; display: block; text-decoration: none; }
-  .cover .watch { position: absolute; right: 4%; bottom: 7%; display: inline-flex; align-items: center; gap: 12px;
-    padding: 12px 22px 12px 14px; border-radius: 999px; border: 3px solid transparent;
-    background: var(--redgrad) padding-box, var(--metal) border-box; color: #fff; font-weight: 800; font-size: clamp(15px, 2.4vw, 21px); white-space: nowrap;
-    box-shadow: 0 10px 24px rgba(0,0,0,.4); text-shadow: 0 1px 0 rgba(90,0,10,.5); animation: ff-pulse 2.4s ease-in-out infinite; }
-  .cover .tri { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
-  .cover .tri::after { content: ''; margin-left: 4px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent var(--red); }
-  .cover:hover .watch { filter: brightness(1.1); }
-  @keyframes ff-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-  @media (prefers-reduced-motion: reduce) { .cover .watch { animation: none; } }
-  @media (max-width: 520px) { .cover .watch { right: 50%; transform: translateX(50%); bottom: 5%; padding: 8px 14px 8px 8px; animation: none; } .cover .tri { width: 26px; height: 26px; } }
-  .elephant { display: flex; gap: 12px; align-items: center; background: var(--redgrad) padding-box, var(--metal) border-box; border: 3px solid transparent; color: #fff; border-radius: 16px; padding: 12px 16px; font-weight: 700; }
-  .elephant .e { font-size: 30px; }
   .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .snow i { position: absolute; top: -20px; color: #fff; opacity: .85; font-style: normal; text-shadow: 0 0 4px rgba(120,80,20,.4); animation: ff-snow linear infinite; }
   @keyframes ff-snow { to { transform: translateY(110vh) rotate(240deg); } }
   @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
   #app, header { position: relative; z-index: 1; }
+
   .msgs { display: grid; gap: 12px; margin-top: 6px; }
   .msg { background: #fff; border-left: 6px solid var(--red); border-radius: 14px; padding: 12px 16px; box-shadow: 0 3px 8px rgba(26,24,24,.12); }
-  .msg .who { font-weight: 800; }
-  .msg .when { font-size: 14px; color: var(--ink-soft); margin-left: 8px; font-weight: 600; }
+  .msg .who2 { font-weight: 800; }
+  .msg .at { font-size: 14px; color: var(--ink-soft); margin-left: 8px; font-weight: 600; }
   .msg .txt { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .slide-btn { padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
 
-  .q { font-weight: 800; font-size: 21px; margin: 0 0 10px; }
+  /* RSVP form */
+  .pq { border: 0; margin: 0; padding: 16px; border-radius: 18px; color: var(--pale); }
+  .pq.north { background: linear-gradient(180deg, #17402a, #0d2617); }
+  .pq.south { background: linear-gradient(180deg, #5c0a17, #2a050b); }
+  .pq .q { color: #fff; }
+  .pq .q small { display: block; color: var(--gold); font-size: 17px; margin-top: 2px; }
+  .pq .hostnote { margin: -4px 0 10px; font-weight: 800; color: var(--gold-hi); }
+  .q { font-weight: 800; font-size: 22px; margin: 0 0 10px; }
   .q small { font-weight: 600; color: var(--ink-soft); font-size: 16px; }
-  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .choice {
-    min-height: 68px; border-radius: 18px; border: 3px solid var(--black); background: var(--cream);
-    color: var(--black); font-weight: 800; font-size: 20px; cursor: pointer; padding: 8px;
+    min-height: 66px; border-radius: 18px; border: 3px solid var(--black); background: var(--cream);
+    color: var(--black); font-weight: 800; font-size: 19px; cursor: pointer; padding: 8px 10px; line-height: 1.2;
   }
-  .choice[aria-pressed="true"] { background: var(--redgrad); color: #fff; border-color: var(--red-deep); }
+  .choice[aria-pressed="true"] { background: var(--redgrad); color: #fff; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold); }
+  .choice[aria-pressed="true"]::before { content: '✓ '; }
   .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .counter { background: var(--paper) padding-box, var(--metal) border-box; border: 3px solid transparent; border-radius: 18px; padding: 12px; text-align: center; }
   .counter .lbl { font-weight: 800; }
@@ -79,7 +109,7 @@
     width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--black); background: var(--pale);
     color: var(--black); font-size: 32px; font-weight: 800; line-height: 1; cursor: pointer;
   }
-  .counter output { font-family: var(--serif); font-size: 44px; font-weight: 700; color: var(--black); min-width: 46px; }
+  .counter output { font-family: var(--serif); font-size: 44px; font-weight: 700; color: var(--black); min-width: 46px; font-variant-numeric: lining-nums; }
   label.f { display: block; }
   label.f span { display: block; font-weight: 800; margin-bottom: 6px; font-size: 20px; }
   label.f em { display: block; font-style: normal; color: var(--ink-soft); font-size: 16px; margin: -2px 0 6px; }
@@ -92,21 +122,27 @@
   .err { background: #fde8e8; border: 3px solid #a3122a; color: #6b0b1b; border-radius: 14px; padding: 12px 14px; font-weight: 700; }
   .thanks { text-align: center; }
   .thanks .script { font-size: clamp(48px, 9vw, 76px); line-height: 1; }
-
-  .show { position: relative; }
-  .show .nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 12px; }
-  .show .count { font-weight: 800; text-align: center; min-width: 90px; }
+  .thanks .ans { display: grid; gap: 10px; max-width: 520px; margin: 0 auto; text-align: left; }
+  .thanks .ans div { border-radius: 14px; padding: 10px 14px; color: #fff; font-size: 19px; }
+  .thanks .ans .north { background: linear-gradient(180deg, #17402a, #0d2617); }
+  .thanks .ans .south { background: linear-gradient(180deg, #5c0a17, #2a050b); }
+  .thanks .ans small { display: block; color: var(--gold); font-size: 15px; }
 
   .loading { text-align: center; padding: 60px 10px; font-size: 22px; }
   .dots::after { content: '…'; animation: dots 1.2s steps(4) infinite; display: inline-block; width: 1.2em; text-align: left; overflow: hidden; vertical-align: bottom; }
   @keyframes dots { from { width: 0 } to { width: 1.2em } }
   [hidden] { display: none !important; }
-  .show .nav .btn { padding: 12px 18px; white-space: nowrap; }
-  .tally b, .counter output, .when .big { font-variant-numeric: lining-nums; }
+  .nw, a[href^="tel:"] { white-space: nowrap; }
+
+  @media (max-width: 760px) {
+    .parties { grid-template-columns: 1fr; }
+    .how { grid-template-columns: 1fr; }
+  }
   @media (max-width: 520px) {
     .counts { grid-template-columns: 1fr; }
     .choices { grid-template-columns: 1fr; }
     .fam-grid { grid-template-columns: 1fr; }
+    .ptally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
 </head>
@@ -130,14 +166,21 @@
   const EVENT_KEY = 'christmas';
   const app = document.getElementById('app');
   let DATA = null;
-  let SHOW_I = 0;
+
+  // North Shore first, the way Cat lists them. Each party gets its own look.
+  const ORDER = ['north', 'south'];
+  const LOOK = {
+    north: { icon: '🌲', art: '../assets/art/xmas-north.jpg?v=1', alt: 'A country farmhouse among tall pines with a glowing Christmas tree in the yard', tag: '🌲 Covington' },
+    south: { icon: '⚜️', art: '../assets/art/xmas-south.jpg?v=1', alt: 'A New Orleans cottage with a wrought-iron balcony, garland and a gold fleur-de-lis wreath', tag: '⚜️ New Orleans' },
+  };
+  const ANSWER = { yes: 'Coming', maybe: 'Maybe', stopby: 'Stopping by to say hi', no: 'Can’t make it' };
 
   // ---------- tiny helpers
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const qs = () => new URLSearchParams(location.search);
   function go(params) {
     const u = new URL(location.href);
-    u.search = '';
+    u.search = ''; u.hash = '';
     Object.keys(params || {}).forEach(k => params[k] != null && u.searchParams.set(k, params[k]));
     history.pushState({}, '', u);
     render();
@@ -145,19 +188,13 @@
   }
   window.addEventListener('popstate', render);
 
+  const party = k => (DATA.event.parties || []).find(p => p.key === k) || {};
   function parseCount(head, word) {
     const m = new RegExp('(\\d+)\\s+' + word).exec(head || '');
     return m ? parseInt(m[1], 10) : 0;
   }
-  function chip(r) {
-    if (!r) return '<span class="chip todo">Tap to RSVP</span>';
-    if (r.coming === 'yes') return '<span class="chip yes">✓ Coming</span>';
-    if (r.coming === 'maybe') return '<span class="chip maybe">Maybe</span>';
-    return '<span class="chip no">Can’t make it</span>';
-  }
   function people(a, k) {
-    const p = [];
-    p.push(a + (a === 1 ? ' adult' : ' adults'));
+    const p = [a + (a === 1 ? ' adult' : ' adults')];
     if (k) p.push(k + (k === 1 ? ' kid' : ' kids'));
     return p.join(' · ');
   }
@@ -165,16 +202,23 @@
     try { return new Date(iso).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
     catch (e) { return ''; }
   }
-  function calLink(ev) {
-    const p = new URLSearchParams({
+  // What a family's answer is for one party. A host who hasn't answered is coming to their own party.
+  function ans(f, k) {
+    if (f.reply) return f.reply[k] || '';
+    return f.hostOf === k ? 'yes' : '';
+  }
+  function dirLink(p) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(p.address || ''); }
+  function mapLink(p) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.address || ''); }
+  function calLink(p) {
+    const q = new URLSearchParams({
       action: 'TEMPLATE',
-      text: 'Farnsworth Family Christmas',
+      text: p.name + ' at ' + p.place.replace('’s house', '’s'),
       dates: '20261225T130000/20261225T190000',
       ctz: 'America/Chicago',
-      location: ev.address || '',
-      details: 'RSVP and see everyone’s dishes: ' + location.origin + location.pathname,
+      location: p.address || '',
+      details: 'Farnsworth family ' + p.name + '. RSVP and see who’s bringing what: ' + location.origin + location.pathname,
     });
-    return 'https://calendar.google.com/calendar/render?' + p.toString();
+    return 'https://calendar.google.com/calendar/render?' + q.toString();
   }
 
   // ---------- data
@@ -187,57 +231,98 @@
       DATA = j.data;
       render();
     } catch (e) {
-      showError('We couldn’t load the RSVP list just now. Please refresh the page in a minute, or call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.');
+      showError('We couldn’t load the Christmas page just now. Please refresh the page in a minute, or call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.');
     }
   }
-  function showError(html) {
-    app.innerHTML = '<div class="err">' + html + '</div>';
-  }
+  function showError(html) { app.innerHTML = '<div class="err">' + html + '</div>'; }
 
   // ---------- views
   function render() {
     if (!DATA) return;
-    const p = qs();
-    const h = p.get('h');
-    if (p.get('show') != null) return renderShow(parseInt(p.get('show'), 10) || 0);
+    const h = qs().get('h');
     if (h) {
-      const fam = DATA.households.find(x => x.id === h && !x.host);
-      if (fam) return renderFamily(fam, p.get('done') === '1');
+      const fam = DATA.households.find(x => x.id === h);
+      if (fam) return renderFamily(fam, qs().get('done') === '1');
     }
     renderHome();
   }
 
+  function whoList(k) {
+    const fams = DATA.households.filter(f => ['yes', 'maybe', 'stopby'].includes(ans(f, k)));
+    const order = { yes: 0, maybe: 1, stopby: 2 };
+    fams.sort((a, b) => (b.hostOf === k) - (a.hostOf === k) || order[ans(a, k)] - order[ans(b, k)]);
+    if (!fams.length) return '<p class="none">No one has answered yet. Be the first!</p>';
+    return '<ul>' + fams.map(f => {
+      const a = ans(f, k);
+      const dish = f.reply ? f.reply.dish : f.dish;
+      const tag = f.hostOf === k ? '<span class="t">Hosting</span>' : a === 'maybe' ? '<span class="t">Maybe</span>' : a === 'stopby' ? '<span class="t">Stopping by</span>' : '';
+      return `<li><b>${esc(f.name)}</b>${tag}${a !== 'stopby' && dish ? `<span class="dish">${esc(dish)}</span>` : ''}</li>`;
+    }).join('') + '</ul>';
+  }
+
+  function partyCard(k) {
+    const p = party(k), L = LOOK[k], t = (DATA.totals || {})[k] || {};
+    return `
+      <article class="party ${k}" id="${k}">
+        <div class="pic"><img src="${L.art}" alt="${esc(L.alt)}"></div>
+        <div class="body">
+          <span class="tag">${L.tag}</span>
+          <h2 class="goldtext">${esc(p.name)}</h2>
+          <p class="host">at ${esc(p.place)}</p>
+          <p class="addr"><a href="${mapLink(p)}" target="_blank" rel="noopener">${esc(p.address).replace(', ', '<br>')}</a></p>
+          <p class="when">${esc(DATA.event.date)} · <span class="nw">${esc(DATA.event.time)}</span></p>
+          <div class="row">
+            <a class="btn red" href="${dirLink(p)}" target="_blank" rel="noopener">📍 Get directions</a>
+            <a class="btn ghost" href="${calLink(p)}" target="_blank" rel="noopener">📅 Add to calendar</a>
+          </div>
+          <div class="ptally" aria-label="${esc(p.name)} RSVPs so far">
+            <div><b>${t.coming || 0}</b><span>families coming</span></div>
+            <div><b>${t.adults || 0}</b><span>adults</span></div>
+            <div><b>${t.kids || 0}</b><span>kids</span></div>
+            <div><b>${t.stopby || 0}</b><span>stopping by</span></div>
+          </div>
+          <details class="who"><summary>Who’s coming &amp; what they’re bringing</summary>${whoList(k)}</details>
+        </div>
+      </article>`;
+  }
+
+  function chips(f) {
+    const out = [];
+    ORDER.forEach(k => {
+      const a = ans(f, k), short = k === 'north' ? 'North' : 'South';
+      if (f.hostOf === k && (!f.reply || a === 'yes')) out.push(`<span class="chip host">Hosting ${short} Shore</span>`);
+      else if (a) out.push(`<span class="chip ${a}">${short}: ${esc(a === 'stopby' ? 'Stopping by' : ANSWER[a])}</span>`);
+    });
+    return out.length ? out.join('') : '<span class="chip todo">Tap to RSVP</span>';
+  }
+
   function renderHome() {
-    const ev = DATA.event, t = DATA.totals;
-    const cover = DATA.slides.find(s => s.n === 1);
-    const fams = DATA.households.filter(x => !x.host);
+    const ev = DATA.event, t = DATA.totals || {};
     document.title = 'Christmas 2026 · Farnsworth Families';
     app.innerHTML = `
       <p class="back"><a class="btn ghost" href="../">← All family events</a></p>
-      <section class="hero">
-        ${cover ? `<a class="frame cover" href="?show=0" aria-label="Watch the slideshow"><img class="slide-img" src="${esc(cover.img)}" alt="Farnsworth Family Christmas 2026"><span class="watch"><span class="tri"></span>Watch the slideshow</span></a>`
-                : `<h1 class="center">Christmas 2026</h1>`}
-        <div class="card when">
-          <div class="big">${esc(ev.date)} · ${esc(ev.time)}</div>
-          <div>${ev.address ? `<b>${esc(ev.place)}:</b> <a href="https://maps.google.com/?q=${encodeURIComponent(ev.address)}" target="_blank" rel="noopener">${esc(ev.address)}</a>` : `<b>Where:</b> ${esc(ev.place)}. Cat will post it here as soon as it’s set.`}</div>
-          ${ev.extra ? `<div class="elephant"><span class="e" aria-hidden="true">🎁</span><span>${esc(ev.extra)}</span></div>` : ''}
-          <div class="row" style="justify-content:center">
-            <a class="btn ghost" href="${calLink(ev)}" target="_blank" rel="noopener">📅 Add to my calendar</a>
-          </div>
-        </div>
-        <div class="tally" aria-label="RSVP count so far">
-          <div><b>${t.coming}</b><span>families coming</span></div>
-          <div><b>${t.adults}</b><span>adults</span></div>
-          <div><b>${t.kids}</b><span>kids</span></div>
-          <div><b>${t.waiting}</b><span>still to hear from</span></div>
-        </div>
+      <section class="hello">
+        <div class="script">Merry Christmas!</div>
+        <h1>Two Christmases this year</h1>
+        <p>${esc(ev.date)} at ${esc(ev.time)} at both houses. Go to one, or say hi at both!</p>
       </section>
 
-      <section style="margin-top:28px" class="stack">
-        <h2>Find your family</h2>
-        <p class="muted" style="margin-top:4px">Tap your family’s name to RSVP. It takes about a minute. Dishes are from last Christmas, so fix yours if it changed.</p>
+      <section class="parties">${ORDER.map(partyCard).join('')}</section>
+
+      ${ev.extra ? `<div class="elephant"><span class="e" aria-hidden="true">🎁</span><span>${esc(ev.extra)}</span></div>` : ''}
+
+      <div class="ribbon"><h2>RSVP</h2></div>
+      <p class="sub">${t.waiting || 0} families still to hear from. It takes about a minute.</p>
+      <div class="how" aria-label="How to RSVP">
+        <div><b>1</b><span>Tap your family’s name below.</span></div>
+        <div><b>2</b><span>Tap an answer for each Christmas.</span></div>
+        <div><b>3</b><span>Tap the red <em>Send my RSVP</em> button.</span></div>
+      </div>
+
+      <section style="margin-top:22px" class="stack">
+        <h2 class="center">Find your family</h2>
         <div class="fam-grid">
-          ${fams.map(f => `<button class="fam" data-h="${esc(f.id)}"><span class="nm">${esc(f.name)}</span>${chip(f.reply)}</button>`).join('')}
+          ${DATA.households.map(f => `<button class="fam" data-h="${esc(f.id)}"><span class="nm">${esc(f.name)}</span><span class="chips">${chips(f)}</span></button>`).join('')}
         </div>
       </section>
 
@@ -254,15 +339,11 @@
         <div class="msgs" id="msgs"></div>
       </section>
 
-      <section style="margin-top:28px" class="card stack">
-        <h3>Prefer paper?</h3>
-        <p style="margin:6px 0 0">${DATA.pdf ? `<a href="${esc(DATA.pdf)}" target="_blank" rel="noopener"><b>Open the printable PDF</b></a> of the whole slideshow.` : 'A printable PDF is coming soon.'}</p>
-      </section>
-
       <footer class="foot">Stuck? Call or text Cat at <a href="tel:+15044167032">${esc(ev.phone)}</a> and she’ll fill it in for you.</footer>`;
     app.querySelectorAll('.fam').forEach(b => b.addEventListener('click', () => go({ h: b.dataset.h })));
     wireBoard();
-    app.querySelectorAll('a[href^="?show"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go({ show: 0 }); }));
+    const hash = location.hash.slice(1);
+    if (hash && document.getElementById(hash)) setTimeout(() => document.getElementById(hash).scrollIntoView({ behavior: 'smooth' }), 60);
   }
 
   // ---------- message board
@@ -271,7 +352,7 @@
     if (!box) return;
     const list = DATA.messages || [];
     box.innerHTML = list.length
-      ? list.map(m => `<div class="msg"><span class="who">${esc(m.name)}</span><span class="when">${esc(when(m.when))}</span><div class="txt">${esc(m.text)}</div></div>`).join('')
+      ? list.map(m => `<div class="msg"><span class="who2">${esc(m.name)}</span><span class="at">${esc(when(m.when))}</span><div class="txt">${esc(m.text)}</div></div>`).join('')
       : '<p class="muted">No messages yet. Be the first!</p>';
   }
   function wireBoard() {
@@ -302,25 +383,24 @@
     });
   }
 
+  // ---------- one family's RSVP
   function renderFamily(f, justSent) {
     const r = f.reply;
     document.title = f.name + ' · Christmas 2026';
-    const state = {
-      coming: r ? r.coming : '',
-      adults: r ? r.adults : parseCount(f.headcount, 'Adult'),
-      kids: r ? r.kids : parseCount(f.headcount, 'Kid'),
-    };
-    if (!r && !state.adults) state.adults = 1;
 
     if (justSent && r) {
+      const going = ORDER.some(k => ['yes', 'maybe', 'stopby'].includes(r[k]));
       app.innerHTML = `
         <p class="back"><button class="btn ghost" id="back">← All families</button></p>
         <div class="card thanks stack">
           <div class="script">Thank you!</div>
           <h2>${esc(f.name)}</h2>
-          <p style="font-size:22px"><b>${r.coming === 'yes' ? 'You’re coming' : r.coming === 'maybe' ? 'You’re a maybe' : 'You can’t make it this year'}</b>${r.coming !== 'no' ? ' · ' + esc(people(r.adults, r.kids)) : ''}</p>
-          ${r.dish ? `<p>Bringing: <b>${esc(r.dish)}</b></p>` : ''}
-          ${r.coming === 'yes' ? '<p class="script" style="font-size:40px">See you Christmas Day! 🎄</p>' : r.coming === 'no' ? '<p>We’ll miss you!</p>' : '<p>Just let us know when you know.</p>'}
+          <div class="ans">
+            ${ORDER.map(k => `<div class="${k}"><small>${LOOK[k].icon} ${esc(party(k).name)} at ${esc(party(k).place)}</small><b>${esc(r[k] ? ANSWER[r[k]] : 'No answer')}</b></div>`).join('')}
+          </div>
+          ${going ? `<p style="font-size:21px">${esc(people(r.adults, r.kids))}</p>` : ''}
+          ${going && r.dish ? `<p>Bringing: <b>${esc(r.dish)}</b></p>` : ''}
+          ${going ? '<p class="script" style="font-size:40px">See you Christmas Day! 🎄</p>' : '<p>We’ll miss you! Merry Christmas!</p>'}
           <div class="row" style="justify-content:center">
             <button class="btn" id="edit">Change my answer</button>
             <button class="btn ghost" id="home">See all families</button>
@@ -332,24 +412,37 @@
       return;
     }
 
+    const state = {
+      north: ans(f, 'north'), south: ans(f, 'south'),
+      adults: r ? r.adults : parseCount(f.headcount, 'Adult'),
+      kids: r ? r.kids : parseCount(f.headcount, 'Kid'),
+    };
+    if (!state.adults && !state.kids) state.adults = 1;
+    const dishNow = r && r.dish ? r.dish : f.dish;
+
     app.innerHTML = `
       <p class="back"><button class="btn ghost" id="back">← All families</button></p>
-      ${f.img ? `<button class="slide-btn frame" id="zoom" aria-label="Open ${esc(f.name)}’s slide full size"><img class="slide-img" src="${esc(f.img)}" alt="${esc(f.name)}’s slide"></button>` : ''}
-      <form class="card stack" id="form" style="margin-top:18px" novalidate>
+      <form class="card stack" id="form" novalidate>
         <h2>RSVP for ${esc(f.name)}</h2>
-        ${r ? `<div class="note">You already told us: <b>${r.coming === 'yes' ? 'Coming' : r.coming === 'maybe' ? 'Maybe' : 'Can’t make it'}</b>${r.coming !== 'no' ? ', ' + esc(people(r.adults, r.kids)) : ''} (${esc(when(r.when))}). Change anything below and tap Send again.</div>` : ''}
+        ${r ? `<div class="note">You already answered on ${esc(when(r.when))}. Change anything below and tap Send again.</div>` : ''}
 
-        <div>
-          <p class="q">Are you coming?</p>
-          <div class="choices" role="group" aria-label="Are you coming?">
-            <button type="button" class="choice" data-c="yes">Yes! 🎄</button>
-            <button type="button" class="choice" data-c="maybe">Maybe</button>
-            <button type="button" class="choice" data-c="no">Can’t make it</button>
-          </div>
-        </div>
+        ${ORDER.map(k => {
+          const p = party(k);
+          return `
+          <fieldset class="pq ${k}">
+            <p class="q">${LOOK[k].icon} ${esc(p.name)}<small>at ${esc(p.place)} · ${esc(p.town)}</small></p>
+            ${f.hostOf === k ? '<p class="hostnote">You’re hosting this one! 🎄</p>' : ''}
+            <div class="choices" role="group" aria-label="${esc(p.name)}">
+              <button type="button" class="choice" data-p="${k}" data-c="yes">Yes, we’ll be there!</button>
+              <button type="button" class="choice" data-p="${k}" data-c="maybe">Maybe</button>
+              <button type="button" class="choice" data-p="${k}" data-c="stopby">Just stopping by to say Merry Christmas</button>
+              <button type="button" class="choice" data-p="${k}" data-c="no">Can’t make it</button>
+            </div>
+          </fieldset>`;
+        }).join('')}
 
         <div id="howmany">
-          <p class="q">How many? <small>Tap + or –</small></p>
+          <p class="q">How many in your group? <small>Tap + or –</small></p>
           <div class="counts">
             <div class="counter"><div class="lbl">Adults</div><div class="ctl"><button type="button" data-k="adults" data-d="-1" aria-label="One less adult">–</button><output id="adults"></output><button type="button" data-k="adults" data-d="1" aria-label="One more adult">+</button></div></div>
             <div class="counter"><div class="lbl">Kids</div><div class="ctl"><button type="button" data-k="kids" data-d="-1" aria-label="One less kid">–</button><output id="kids"></output><button type="button" data-k="kids" data-d="1" aria-label="One more kid">+</button></div></div>
@@ -358,8 +451,8 @@
 
         <label class="f" id="dishwrap">
           <span>What are you bringing?</span>
-          <em>${f.dish ? 'This is what’s on your slide. Change it if it’s wrong.' : 'Type your dish and Cat will add a photo of it.'}</em>
-          <input type="text" id="dish" maxlength="300" autocomplete="off" value="${esc(r && r.dish ? r.dish : f.dish)}">
+          <em>${f.dish ? 'We filled in what you brought to Thanksgiving. Change it if you’re making something else.' : 'Type your dish here.'}</em>
+          <input type="text" id="dish" maxlength="300" autocomplete="off" value="${esc(dishNow)}">
         </label>
 
         <label class="f" id="drinkwrap">
@@ -369,7 +462,7 @@
 
         <label class="f">
           <span>Notes for Cat</span>
-          <em>Only Cat sees this. Want a newer photo on your slide? Say so here.</em>
+          <em>Only Cat sees this.</em>
           <textarea id="notes" maxlength="1500"></textarea>
         </label>
 
@@ -380,16 +473,21 @@
 
     const $ = id => document.getElementById(id);
     $('back').onclick = () => go({});
-    if ($('zoom')) $('zoom').onclick = () => go({ show: f.slide - 1 });
 
     function paint() {
-      app.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === state.coming)));
-      const out = state.coming === 'no';
-      $('howmany').hidden = out; $('dishwrap').hidden = out; $('drinkwrap').hidden = out;
+      app.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(state[b.dataset.p] === b.dataset.c)));
+      const coming = ORDER.some(k => ['yes', 'maybe', 'stopby'].includes(state[k]));
+      const eating = ORDER.some(k => ['yes', 'maybe'].includes(state[k]));
+      $('howmany').hidden = !coming;
+      $('dishwrap').hidden = !eating;
+      $('drinkwrap').hidden = !eating;
       $('adults').textContent = state.adults;
       $('kids').textContent = state.kids;
     }
-    app.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => { state.coming = b.dataset.c; $('err').hidden = true; paint(); }));
+    app.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+      state[b.dataset.p] = state[b.dataset.p] === b.dataset.c ? '' : b.dataset.c;
+      $('err').hidden = true; paint();
+    }));
     app.querySelectorAll('.counter button').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.k;
       state[k] = Math.max(0, Math.min(30, state[k] + parseInt(b.dataset.d, 10)));
@@ -400,8 +498,9 @@
     $('form').addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('err');
-      if (!state.coming) { err.textContent = 'Please tap Yes, Maybe, or Can’t make it first.'; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-      if (state.coming !== 'no' && state.adults + state.kids === 0) { err.textContent = 'Please tap + to tell us how many are coming.'; err.hidden = false; return; }
+      if (!state.north && !state.south) { err.textContent = 'Please tap an answer for at least one of the two Christmases.'; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      const coming = ORDER.some(k => ['yes', 'maybe', 'stopby'].includes(state[k]));
+      if (coming && state.adults + state.kids === 0) { err.textContent = 'Please tap + to tell us how many are coming.'; err.hidden = false; return; }
       err.hidden = true;
       const btn = $('send');
       btn.disabled = true; btn.textContent = 'Sending…';
@@ -409,8 +508,8 @@
         const res = await fetch(API, {
           method: 'POST',
           body: JSON.stringify({
-            id: f.id, coming: state.coming, adults: state.adults, kids: state.kids,
-            event: EVENT_KEY, dish: $('dish').value, drinks: $('drinks').value, notes: $('notes').value,
+            id: f.id, event: EVENT_KEY, north: state.north, south: state.south, adults: state.adults, kids: state.kids,
+            dish: $('dishwrap').hidden ? '' : $('dish').value, drinks: $('drinkwrap').hidden ? '' : $('drinks').value, notes: $('notes').value,
           }),
         });
         const j = await res.json();
@@ -424,48 +523,6 @@
       }
     });
   }
-
-  function renderShow(i) {
-    const s = DATA.slides;
-    if (!s.length) return renderHome();
-    SHOW_I = Math.max(0, Math.min(s.length - 1, i));
-    document.title = 'Slideshow · Christmas 2026';
-    app.innerHTML = `
-      <p class="back"><button class="btn ghost" id="back">← Back</button></p>
-      <div class="show">
-        <div class="frame"><img class="slide-img" id="simg" src="${esc(s[SHOW_I].img)}" alt="Slide ${SHOW_I + 1} of ${s.length}"></div>
-        <div class="nav">
-          <button class="btn ghost" id="prev" aria-label="Previous slide">‹ Prev</button>
-          <div class="count" id="cnt">${SHOW_I + 1} of ${s.length}</div>
-          <button class="btn red" id="next" aria-label="Next slide">Next ›</button>
-        </div>
-        <p class="center" id="rsvpwrap" style="margin-top:14px" hidden><button class="btn red" id="rsvp"></button></p>
-        <p class="center muted" style="font-size:16px">Tip: swipe, or use the arrow keys.</p>
-      </div>`;
-    const img = document.getElementById('simg');
-    function set(n) {
-      SHOW_I = Math.max(0, Math.min(s.length - 1, n));
-      img.src = s[SHOW_I].img; img.alt = 'Slide ' + (SHOW_I + 1) + ' of ' + s.length;
-      document.getElementById('cnt').textContent = (SHOW_I + 1) + ' of ' + s.length;
-      const nx = s[SHOW_I + 1]; if (nx) { const pre = new Image(); pre.src = nx.img; }
-      const fam = DATA.households.find(x => x.slide === SHOW_I + 1 && !x.host);
-      const w = document.getElementById('rsvpwrap'), rb = document.getElementById('rsvp');
-      w.hidden = !fam;
-      if (fam) { rb.textContent = 'RSVP for ' + fam.name; rb.onclick = () => go({ h: fam.id }); }
-    }
-    document.getElementById('back').onclick = () => history.length > 1 ? history.back() : go({});
-    document.getElementById('prev').onclick = () => set(SHOW_I - 1);
-    document.getElementById('next').onclick = () => set(SHOW_I + 1);
-    let x0 = null;
-    img.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    img.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) set(SHOW_I + (dx < 0 ? 1 : -1)); x0 = null; });
-    set(SHOW_I);
-  }
-  document.addEventListener('keydown', e => {
-    if (qs().get('show') == null || !DATA) return;
-    if (e.key === 'ArrowRight') document.getElementById('next') && document.getElementById('next').click();
-    if (e.key === 'ArrowLeft') document.getElementById('prev') && document.getElementById('prev').click();
-  });
 
   // A little snow. Skipped for anyone whose device asks for less motion.
   (function () {

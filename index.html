@@ -26,6 +26,21 @@
   .feature h2 { font-size: clamp(34px, 5.4vw, 50px); }
   .feature p { margin: 0; font-size: 19px; }
   .feature .btn { justify-self: start; }
+  .feature .art img { display: block; width: 100%; aspect-ratio: 1.25; object-fit: contain; position: relative; }
+
+  /* The two Christmas parties, right under the feature */
+  .shores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+  .shore { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; text-decoration: none; color: var(--pale); border: 4px solid transparent; box-shadow: 0 14px 32px rgba(26,24,24,.35); transition: transform .15s ease; }
+  .shore:hover { transform: translateY(-3px); }
+  .shore.north { background: linear-gradient(180deg, #17402a, #0d2617) padding-box, var(--metal) border-box; }
+  .shore.south { background: linear-gradient(180deg, #5c0a17, #2a050b) padding-box, var(--metal) border-box; }
+  .shore .pic { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 3px solid var(--gold); }
+  .shore .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .shore .body { padding: 12px 18px 18px; display: grid; gap: 4px; }
+  .shore .t { justify-self: start; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--black); background: var(--metal-soft); border-radius: 999px; padding: 3px 12px; }
+  .shore h3 { font-size: clamp(24px, 3.4vw, 30px); }
+  .shore p { margin: 0; font-size: 18px; font-weight: 700; }
+  .past .tile .pic img { object-fit: contain; }
 
   /* Calendar */
   .tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
@@ -165,6 +180,7 @@
 
   @media (max-width: 720px) {
     .feature { grid-template-columns: 1fr; }
+    .shores { grid-template-columns: 1fr; }
     .feature .art { padding: 14px 14px 0; }
     .feature .txt { padding: 14px 22px 24px; }
     .bday { grid-template-columns: 1fr; }
@@ -192,15 +208,25 @@
 
   <p class="lede">One place for every Farnsworth get-together: dates, birthdays, who’s coming, who’s bringing what, and the photos and movies afterward.</p>
 
-  <a class="feature sheen" href="thanksgiving/">
-    <div class="art"><video id="tgvid" src="assets/art/tg.mp4" poster="assets/art/tg-poster.jpg" autoplay muted loop playsinline aria-label="A goofy cartoon turkey in a pilgrim hat giving a thumbs-up and holding a pie"></video></div>
+  <a class="feature sheen" href="christmas/">
+    <div class="art"><img class="anim-wiggle" src="assets/art/xmas.jpg" alt="Santa laughing at two elves tangled in Christmas lights"></div>
     <div class="txt">
-      <span class="date">Thursday, Nov 26 · 1:00 PM</span>
-      <h2 class="goldtext">Thanksgiving 2026</h2>
-      <p>At Cat’s house. Find your family, tell us if you’re coming, and see what everyone’s bringing.</p>
-      <span class="btn red">RSVP &amp; see the slideshow →</span>
+      <span class="date">Friday, Dec 25 · 1:00 PM</span>
+      <h2 class="goldtext">Christmas 2026</h2>
+      <p>Two Christmases this year! North Shore at Debbie &amp; Joe’s in Covington, and South Shore at Jackie’s in New Orleans. Go to one, or say hi at both.</p>
+      <span class="btn red">RSVP for Christmas →</span>
     </div>
   </a>
+  <section class="shores" aria-label="The two Christmas parties">
+    <a class="shore north" href="christmas/#north">
+      <div class="pic"><img src="assets/art/xmas-north.jpg?v=1" alt="A country farmhouse among tall pines with a glowing Christmas tree in the yard"></div>
+      <div class="body"><span class="t">🌲 Covington</span><h3 class="goldtext">North Shore Christmas</h3><p>At Debbie &amp; Joe’s · 1:00 PM</p></div>
+    </a>
+    <a class="shore south" href="christmas/#south">
+      <div class="pic"><img src="assets/art/xmas-south.jpg?v=1" alt="A New Orleans cottage with a wrought-iron balcony, garland and a gold fleur-de-lis wreath"></div>
+      <div class="body"><span class="t">⚜️ New Orleans</span><h3 class="goldtext">South Shore Christmas</h3><p>At Jackie’s · 1:00 PM</p></div>
+    </a>
+  </section>
 
   <div class="ribbon" id="calendar"><h2>Family Calendar</h2></div>
   <p class="sub">Birthdays, holidays and get-togethers. Tap “Add to my calendar” so your phone reminds you.</p>
@@ -231,10 +257,6 @@
 
   <div class="ribbon"><h2>Coming Up</h2></div>
   <section class="soon">
-    <a class="tile well" href="christmas/">
-      <div class="pic"><img class="anim-wiggle" src="assets/art/xmas.jpg" alt="Santa laughing at two elves tangled in Christmas lights"></div>
-      <div class="body"><h3 class="goldtext">Christmas</h3><p>Friday, Dec 25 · 1:00 PM. See the slideshow and RSVP!</p></div>
-    </a>
     <a class="tile well" href="#birthdays">
       <div class="pic"><img class="anim-bounce" src="assets/art/bday.jpg" alt="A cartoon birthday cake with balloons and party hats"></div>
       <div class="body"><h3 class="goldtext">Birthdays</h3><p>Who’s celebrating, and when. Add yours!</p></div>
@@ -242,6 +264,14 @@
     <a class="tile well" href="#photos">
       <div class="pic"><div class="collage" id="collage"></div></div>
       <div class="body"><h3 class="goldtext">Photos &amp; Movies</h3><p>Every gathering, all in one place.</p></div>
+    </a>
+  </section>
+
+  <div class="ribbon"><h2>Past Events</h2></div>
+  <section class="soon past">
+    <a class="tile well" href="thanksgiving/">
+      <div class="pic"><img src="assets/art/tg-poster.jpg" alt="A goofy cartoon turkey in a pilgrim hat giving a thumbs-up and holding a pie"></div>
+      <div class="body"><h3 class="goldtext">Thanksgiving 2026</h3><p>Thursday, Nov 26 at Cat’s house. See the slideshow and who came.</p></div>
     </a>
   </section>
 
