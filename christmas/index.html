@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#1A1818">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600;700;800&family=Pinyon+Script&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600;700;800&family=Pinyon+Script&family=Playfair+Display:wght@700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=4">
 <style>
   .back { margin-bottom: 16px; }
@@ -71,6 +71,57 @@
   .chip.no { background: #8b8b8b; color: #fff; }
   .chip.host { background: var(--black); color: var(--gold); }
   .chip.todo { background: var(--redgrad); color: #fff; }
+
+
+  /* Santa's List: who's bringing what */
+  .santa { margin-top: 30px; border-radius: 26px; padding: 22px 18px 24px; color: var(--ink);
+    background: linear-gradient(180deg, #fbf4e2, #f1e2bd) padding-box, var(--metal) border-box; border: 4px solid transparent; box-shadow: 0 18px 40px rgba(26,24,24,.35); }
+  .santa-art { display: block; width: 100%; border-radius: 18px; border: 3px solid var(--gold); margin-bottom: 14px; }
+  .santa .top { text-align: center; display: grid; gap: 4px; }
+  .santa .top .script { font-size: clamp(46px, 9vw, 72px); line-height: 1; color: var(--red); }
+  .santa .top h2 { font-size: clamp(26px, 4.6vw, 38px); color: var(--black); }
+  .santa .top p { margin: 4px auto 0; max-width: 680px; font-size: 19px; font-weight: 600; }
+  .santa .play { justify-self: center; margin-top: 10px; }
+  .alert { margin: 16px auto 0; max-width: 760px; background: #fff; border: 3px dashed var(--red); border-radius: 16px; padding: 12px 16px; font-size: 17px; }
+  .alert b { color: var(--red); }
+  .alert ul { margin: 6px 0 0; padding-left: 20px; }
+  .tabs { display: flex; justify-content: center; gap: 10px; margin: 18px 0 14px; flex-wrap: wrap; }
+  .tabs button { font: inherit; font-weight: 800; font-size: 18px; border-radius: 999px; padding: 10px 18px; cursor: pointer; border: 3px solid var(--black); background: var(--cream); color: var(--black); }
+  .tabs button[aria-pressed="true"] { background: var(--redgrad); color: #fff; border-color: var(--gold); }
+  .tabs button.north[aria-pressed="true"] { background: linear-gradient(180deg, #17402a, #0d2617); }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .item { position: relative; background: #fffdf6; border-radius: 18px; border: 2px solid #d9c39a; box-shadow: 0 6px 14px rgba(26,24,24,.15); overflow: hidden; display: grid; grid-template-rows: auto 1fr; transform: rotate(var(--tilt, 0deg)); }
+  .item .ph { aspect-ratio: 4 / 3; background-color: #2a050b; background-repeat: no-repeat; position: relative; }
+  .item .ph.mono { display: grid; place-items: center; background: var(--redgrad); }
+  .item .ph.mono span { font-family: var(--serif); font-size: 64px; color: var(--gold); }
+  .item .bd { padding: 12px 14px 14px; display: grid; gap: 4px; align-content: start; }
+  .item .nm { font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.1; color: var(--black); }
+  .item .dish { font-size: 19px; font-weight: 800; color: var(--red); line-height: 1.25; }
+  .item .dish.tbd { color: var(--ink-soft); font-style: italic; }
+  .item .quip { font-family: 'Caveat', cursive; font-size: 23px; line-height: 1.1; color: #1d4d2f; }
+  .item .stamp { position: absolute; top: 10px; right: -6px; transform: rotate(8deg); background: var(--ok); color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 14px; border-radius: 6px; box-shadow: 0 3px 6px rgba(0,0,0,.3); }
+  .item .stamp.host { background: var(--black); color: var(--gold); }
+  .item .stamp.maybe { background: var(--gold); color: var(--ink); }
+  .item .stamp.tbd { background: #8b8b8b; }
+  .item .fix { justify-self: start; margin-top: 6px; font: inherit; font-size: 15px; font-weight: 800; color: var(--black); background: none; border: 0; border-bottom: 2px solid var(--gold); padding: 0; cursor: pointer; }
+  .santa .foot2 { text-align: center; margin: 16px 0 0; font-weight: 700; }
+
+  /* Santa's List slideshow */
+  .show { position: fixed; inset: 0; z-index: 50; background: radial-gradient(circle at 50% 30%, #5c0a17, #1A1818 75%); display: grid; place-items: center; padding: 16px; }
+  .show .card2 { width: min(560px, 100%); background: #fffdf6; border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.6); border: 4px solid var(--gold); animation: pop .5s ease; }
+  .show .card2 .ph { aspect-ratio: 4 / 3; background-color: #2a050b; background-repeat: no-repeat; }
+  .show .card2 .ph.mono { display: grid; place-items: center; background: var(--redgrad); }
+  .show .card2 .ph.mono span { font-family: var(--serif); font-size: 120px; color: var(--gold); }
+  .show .card2 .bd { padding: 16px 20px 20px; text-align: center; display: grid; gap: 6px; }
+  .show .k { font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; color: var(--ink-soft); }
+  .show .nm { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--black); }
+  .show .dish { font-size: 24px; font-weight: 800; color: var(--red); }
+  .show .quip { font-family: 'Caveat', cursive; font-size: 30px; color: #1d4d2f; }
+  .show .ctl { position: fixed; bottom: 16px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
+  .show .x { position: fixed; top: 14px; right: 14px; }
+  .show .cnt { color: var(--gold); font-weight: 800; position: fixed; top: 22px; left: 18px; }
+  @keyframes pop { from { transform: scale(.85) rotate(-3deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .show .card2 { animation: none; } }
 
   .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .snow i { position: absolute; top: -20px; color: #fff; opacity: .85; font-style: normal; text-shadow: 0 0 4px rgba(120,80,20,.4); animation: ff-snow linear infinite; }
@@ -221,14 +272,192 @@
     return 'https://calendar.google.com/calendar/render?' + q.toString();
   }
 
+
+  // ---------- Dec 18: the South Shore party moved to Cat's house.
+  const SOUTH_NOW = { hosts: 'Cat', place: 'Cat’s house', address: '5967 Louis XIV Street, New Orleans, LA 70124', hostId: 'catherine' };
+  function fix(d) {
+    if (!d || !d.event) return d;
+    (d.event.parties || []).forEach(p => { if (p.key === 'south') Object.assign(p, SOUTH_NOW); });
+    (d.households || []).forEach(f => {
+      if (f.id === 'shreves' && f.hostOf === 'south') f.hostOf = '';
+      if (f.id === SOUTH_NOW.hostId) f.hostOf = 'south';
+    });
+    // Recount, since the host changed.
+    const t = { waiting: 0 };
+    ORDER.forEach(k => { t[k] = { coming: 0, maybe: 0, stopby: 0, no: 0, adults: 0, kids: 0 }; });
+    (d.households || []).forEach(f => {
+      const r = f.reply;
+      if (!r && !f.hostOf) { t.waiting++; return; }
+      ORDER.forEach(k => {
+        const a = r ? r[k] : (f.hostOf === k ? 'yes' : '');
+        if (!a) return;
+        if (a === 'yes') { t[k].coming++; t[k].adults += r ? (+r.adults || 0) : parseCount(f.headcount, 'Adult'); t[k].kids += r ? (+r.kids || 0) : parseCount(f.headcount, 'Kid'); }
+        else if (t[k][a] != null) t[k][a]++;
+      });
+    });
+    d.totals = t;
+    return d;
+  }
+
+  // ---------- Santa's List: everyone's photo next to their dish
+  // Photos come from each family's Thanksgiving slide (loaded from the backend); these are just crop boxes.
+  const PHOTO_BOX = {"shreves":[6.75,31.67,39.19,19.56],"catherine":[6.75,32.22,12.06,19.0],"ashley":[6.75,29.89,28.69,23.0],"bobpam":[6.75,27.78,10.56,19.56],"johnheather":[6.75,32.0,12.06,19.0],"jennie":[6.75,31.89,24.0,19.44],"andrewlisa":[6.75,28.11,17.56,18.89],"neil":[6.75,32.11,10.88,18.67],"susie":[6.75,32.22,12.69,18.78],"joeyenni":[6.75,32.44,11.62,18.78],"mikeyenni":[6.75,31.78,15.44,19.22],"maryann":[6.75,27.89,12.75,18.89],"meagan":[6.75,28.44,9.5,18.11],"pratt":[6.75,32.44,12.5,18.33],"pat":[6.75,32.33,10.94,19.0],"lauren":[6.75,36.11,10.12,16.11],"michael":[6.75,31.78,12.06,19.44],"quinn":[6.75,32.22,12.62,18.78],"kelly":[6.75,36.22,8.0,15.67],"debbie":[6.75,36.11,19.56,16.11],"rachael":[6.75,31.78,16.44,19.44],"missy":[6.75,31.89,11.94,19.22],"will":[6.75,37.67,12.19,11.44],"chris":[6.75,32.0,12.69,19.0],"sharon":[6.75,28.0,8.69,19.22],"dianne":[6.75,28.0,8.62,19.11]};
+  let SLIDE = {};
+  async function loadPhotos() {
+    try {
+      const r = await fetch(API + '?event=thanksgiving', { cache: 'no-store' });
+      const j = await r.json();
+      if (j.ok) (j.data.households || []).forEach(f => { if (f.img) SLIDE[f.id] = f.img; });
+    } catch (e) {}
+  }
+  function photo(f) {
+    const b = PHOTO_BOX[f.id], img = SLIDE[f.id];
+    if (!b || !img) return { cls: 'mono', style: '', inner: `<span>${esc((f.name || '?').trim().charAt(0))}</span>` };
+    const i = .6, x = b[0] + i, y = b[1] + i * 1.6, w = b[2] - 2 * i, h = b[3] - 3.2 * i;
+    const sx = 10000 / w, sy = 10000 / h;
+    // Fill a 4:3 box: scale so the crop covers it, centered.
+    const cropAR = (w * 16) / (h * 9), boxAR = 4 / 3;
+    let bw, bh;
+    if (cropAR > boxAR) { bh = sy; bw = bh * (16 / 9) * (3 / 4); } else { bw = sx; bh = bw * (9 / 16) * (4 / 3); }
+    const px = (x + w / 2) / 100, py = (y + h / 2) / 100;
+    const posX = (px * bw - 50) / (bw - 100) * 100, posY = (py * bh - 50) / (bh - 100) * 100;
+    return { cls: '', inner: '', style: `background-image:url('${img.replace(/'/g, '')}');background-size:${bw.toFixed(1)}% ${bh.toFixed(1)}%;background-position:${posX.toFixed(1)}% ${posY.toFixed(1)}%` };
+  }
+  const QUIPS = [
+    [/tbd|^\s*$/i, 'Santa is still waiting on this one… 👀'],
+    [/turkey/i, 'The bird is the word. 🦃'],
+    [/oyster/i, 'Very New Orleans of you. ⚜️'],
+    [/shrimp/i, 'Shrimply the best.'],
+    [/mirliton/i, 'A mirliton by any other name… is still a mirliton.'],
+    [/cabbage/i, 'Cabbage = money in the New Year. Santa approves. 💵'],
+    [/ham\b/i, 'Ham-tastic. 🍖'],
+    [/mac and cheese|mac & cheese/i, 'The kids’ table salutes you.'],
+    [/green bean/i, 'A classic. Crunchy onions mandatory.'],
+    [/mashed/i, 'Gravy’s best friend.'],
+    [/cauliflower|veggie|vegetable|salad|brussels/i, 'Somebody brought a vegetable. Hero. 🥦'],
+    [/spinach/i, 'Popeye-approved. 💪'],
+    [/sweet potato/i, 'Sweet. Just like you.'],
+    [/stuffing|dressing/i, 'Stuffing: the real main event.'],
+    [/pie|pudding|cheesecake|dessert|cake|cookie/i, 'Dessert. Nice list, no further questions. 😇'],
+    [/roll|bread/i, 'Carbs: the glue that holds families together.'],
+    [/dip|appetizer|cheese/i, 'Snacks before the snacks. Respect.'],
+    [/cranberr/i, 'Canned or homemade? Santa won’t tell.'],
+    [/./, 'Checked twice. Nice list! ✅'],
+  ];
+  const quip = d => (QUIPS.find(q => q[0].test(d || '')) || QUIPS[QUIPS.length - 1])[1];
+  const dishOf = f => ((f.reply ? f.reply.dish : f.dish) || '').trim();
+  function bringers(k) {
+    const order = { yes: 0, maybe: 1 };
+    return DATA.households.filter(f => ['yes', 'maybe'].includes(ans(f, k)))
+      .sort((a, b) => (b.hostOf === k) - (a.hostOf === k) || order[ans(a, k)] - order[ans(b, k)]);
+  }
+  // Same food showing up twice at one party.
+  const FOODS = [['cranberry sauce', /cranberr/i], ['sweet potatoes', /sweet potato/i], ['pecan pie', /pecan pie/i], ['cornbread stuffing', /corn ?bread stuffing/i], ['mac & cheese', /mac (and|&) cheese/i], ['green bean casserole', /green bean/i], ['mashed potatoes', /mashed/i], ['rolls', /\brolls?\b/i], ['ham', /\bham\b/i], ['banana pudding', /banana pudding/i], ['peanut butter pie', /peanut butter pie/i], ['apple pie', /apple pie/i], ['creamed spinach', /creamed spinach/i]];
+  function doubles(k) {
+    const fams = bringers(k), out = [];
+    FOODS.forEach(([label, re]) => {
+      const who = fams.filter(f => re.test(dishOf(f)));
+      if (who.length > 1) out.push(`<li><b>${who.length} ${esc(label)}</b>: ${who.map(f => esc(f.name)).join(' and ')}</li>`);
+    });
+    return out;
+  }
+  let SANTA_TAB = 'south';
+  function santaCards(k) {
+    const fams = bringers(k);
+    if (!fams.length) return '<p class="center">No one has signed up yet. Be the first!</p>';
+    return fams.map((f, i) => {
+      const d = dishOf(f), p = photo(f), tbd = !d || /^tbd$/i.test(d);
+      const stamp = f.hostOf === k && !f.reply ? ['host', 'Hosting'] : f.hostOf === k ? ['host', 'Hosting'] : ans(f, k) === 'maybe' ? ['maybe', 'Maybe'] : tbd ? ['tbd', 'Dish TBD'] : ['', 'Nice ✓'];
+      return `<div class="item" style="--tilt:${[-1.2, .8, -.5, 1.1, -.9, .4][i % 6]}deg">
+        <div class="ph ${p.cls}" style="${p.style}" role="img" aria-label="${esc(f.name)}">${p.inner}</div>
+        <span class="stamp ${stamp[0]}">${stamp[1]}</span>
+        <div class="bd">
+          <div class="nm">${esc(f.name)}</div>
+          <div class="dish ${tbd ? 'tbd' : ''}">${tbd ? 'Dish to be announced' : esc(d)}</div>
+          <div class="quip">${esc(quip(tbd ? '' : d))}</div>
+          <button class="fix" data-h="${esc(f.id)}">Not right? Change it →</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  function santaBody() {
+    const k = SANTA_TAB, dup = doubles(k);
+    return `${dup.length ? `<div class="alert">🧝 <b>Elf alert! Double trouble at the ${esc(party(k).name)}:</b><ul>${dup.join('')}</ul>Maybe one of you switch it up? Tap your card to change your dish.</div>` : ''}
+      <div class="list">${santaCards(k)}</div>`;
+  }
+  function santaSection() {
+    return `
+      <section class="santa" id="santa">
+        <img class="santa-art" src="../assets/art/xmas-santa.jpg?v=1" alt="Santa checking his list while an elf holds up a tower of cranberry sauce cans">
+        <div class="top">
+          <div class="script">Santa’s List</div>
+          <h2>Who’s Bringing What</h2>
+          <p>Santa filled this in from <em>last year</em>, so please check yours! Making something different? Tap <b>Change it</b> so we don’t end up with five cranberry sauces.</p>
+          <button class="btn red play" id="play">▶ Play the slideshow</button>
+        </div>
+        <div class="tabs" role="group" aria-label="Pick a party">
+          ${['south', 'north'].map(k => `<button class="${k}" data-k="${k}" aria-pressed="${k === SANTA_TAB}">${LOOK[k].icon} ${esc(party(k).name)}</button>`).join('')}
+        </div>
+        <div id="santabody">${santaBody()}</div>
+      </section>`;
+  }
+  function wireSanta() {
+    const box = document.getElementById('santa');
+    if (!box) return;
+    const paint = () => {
+      document.getElementById('santabody').innerHTML = santaBody();
+      box.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === SANTA_TAB));
+      box.querySelectorAll('.fix').forEach(b => b.onclick = () => go({ h: b.dataset.h }));
+    };
+    box.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { SANTA_TAB = b.dataset.k; paint(); });
+    paint();
+    document.getElementById('play').onclick = () => slideshow(SANTA_TAB);
+  }
+  function slideshow(k) {
+    const fams = bringers(k);
+    if (!fams.length) return;
+    let i = 0, timer = null;
+    const el = document.createElement('div');
+    el.className = 'show';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'Santa’s List slideshow');
+    document.body.appendChild(el);
+    const close = () => { clearInterval(timer); el.remove(); document.removeEventListener('keydown', key); };
+    const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); };
+    function paint() {
+      const f = fams[i], d = dishOf(f), p = photo(f), tbd = !d || /^tbd$/i.test(d);
+      el.innerHTML = `
+        <span class="cnt">${LOOK[k].icon} ${esc(party(k).name)} · ${i + 1} of ${fams.length}</span>
+        <button class="btn ghost x" aria-label="Close">✕ Close</button>
+        <div class="card2">
+          <div class="ph ${p.cls}" style="${p.style}">${p.inner}</div>
+          <div class="bd">
+            <span class="k">${f.hostOf === k ? 'Hosting · ' : ''}is bringing</span>
+            <div class="nm">${esc(f.name)}</div>
+            <div class="dish">${tbd ? 'Dish to be announced' : esc(d)}</div>
+            <div class="quip">${esc(quip(tbd ? '' : d))}</div>
+          </div>
+        </div>
+        <div class="ctl"><button class="btn ghost" data-s="-1">‹ Back</button><button class="btn red" data-s="1">Next ›</button></div>`;
+      el.querySelector('.x').onclick = close;
+      el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { step(+b.dataset.s); clearInterval(timer); });
+    }
+    function step(n) { i = (i + n + fams.length) % fams.length; paint(); }
+    document.addEventListener('keydown', key);
+    paint();
+    timer = setInterval(() => step(1), 5000);
+  }
+
   // ---------- data
   async function load() {
     if (!API) { showError('The RSVP page isn’t switched on yet. Please check back soon, or call or text Cat.'); return; }
     try {
+      const pics = loadPhotos();
       const r = await fetch(API + '?event=' + EVENT_KEY, { cache: 'no-store' });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || 'load failed');
-      DATA = j.data;
+      await pics;
+      DATA = fix(j.data);
       render();
     } catch (e) {
       showError('We couldn’t load the Christmas page just now. Please refresh the page in a minute, or call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.');
@@ -309,6 +538,8 @@
 
       <section class="parties">${ORDER.map(partyCard).join('')}</section>
 
+      ${santaSection()}
+
       ${ev.extra ? `<div class="elephant"><span class="e" aria-hidden="true">🎁</span><span>${esc(ev.extra)}</span></div>` : ''}
 
       <div class="ribbon"><h2>RSVP</h2></div>
@@ -342,6 +573,7 @@
       <footer class="foot">Stuck? Call or text Cat at <a href="tel:+15044167032">${esc(ev.phone)}</a> and she’ll fill it in for you.</footer>`;
     app.querySelectorAll('.fam').forEach(b => b.addEventListener('click', () => go({ h: b.dataset.h })));
     wireBoard();
+    wireSanta();
     const hash = location.hash.slice(1);
     if (hash && document.getElementById(hash)) setTimeout(() => document.getElementById(hash).scrollIntoView({ behavior: 'smooth' }), 60);
   }
@@ -371,7 +603,7 @@
         const res = await fetch(API, { method: 'POST', body: JSON.stringify({ kind: 'message', event: EVENT_KEY, name: name, text: text, website: $('mweb').value }) });
         const j = await res.json();
         if (!j.ok) throw new Error(j.error || 'Could not post');
-        DATA = j.data;
+        DATA = fix(j.data);
         try { localStorage.setItem('ff-name', name); } catch (x) {}
         $('mtext').value = '';
         paintMsgs();
@@ -514,7 +746,7 @@
         });
         const j = await res.json();
         if (!j.ok) throw new Error(j.error || 'Could not save');
-        DATA = j.data;
+        DATA = fix(j.data);
         go({ h: f.id, done: 1 });
       } catch (ex) {
         err.innerHTML = esc(ex && ex.message && ex.message.length < 140 ? ex.message : 'That didn’t go through.') + ' Please try again, or call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.';
