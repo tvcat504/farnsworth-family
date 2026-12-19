@@ -115,6 +115,7 @@
   .item .stamp.host { background: var(--black); color: var(--gold); }
   .item .stamp.maybe { background: var(--gold); color: var(--ink); }
   .item .stamp.tbd { background: #8b8b8b; }
+  .item .nm .hn { font-family: inherit; font-size: 15px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
   .item .fix { justify-self: start; margin-top: 6px; font: inherit; font-size: 15px; font-weight: 800; color: var(--black); background: none; border: 0; border-bottom: 2px solid var(--gold); padding: 0; cursor: pointer; }
   .santa .foot2 { text-align: center; margin: 16px 0 0; font-weight: 700; }
 
@@ -325,6 +326,7 @@
   }
   // Families with no Thanksgiving slide: a photo from the family photo Drive folder.
   const PHOTO_URL = { mann: 'https://lh3.googleusercontent.com/d/1rQbvMTNnk2_1G0C0NPl8Z5asn3cDNP-l=w600' };
+  const FACE_Y = { meagan: 0.6 };
   function photo(f) {
     if (PHOTO_URL[f.id]) return { cls: '', inner: '', style: `background-image:url('${PHOTO_URL[f.id]}');background-size:contain;background-position:50% 50%;background-color:#2a050b` };
     const b = PHOTO_BOX[f.id], img = SLIDE[f.id];
@@ -335,7 +337,7 @@
     const cropAR = (w * 16) / (h * 9), boxAR = 4 / 3;
     let bw, bh;
     if (cropAR > boxAR) { bh = sy; bw = bh * (16 / 9) * (3 / 4); } else { bw = sx; bh = bw * (9 / 16) * (4 / 3); }
-    const px = (x + w / 2) / 100, py = (y + h / 2) / 100;
+    const px = (x + w / 2) / 100, py = (y + h * (FACE_Y[f.id] || 0.3)) / 100; // favor the top, where faces are
     const posX = (px * bw - 50) / (bw - 100) * 100, posY = (py * bh - 50) / (bh - 100) * 100;
     return { cls: '', inner: '', style: `background-image:url('${img.replace(/'/g, '')}');background-size:${bw.toFixed(1)}% ${bh.toFixed(1)}%;background-position:${posX.toFixed(1)}% ${posY.toFixed(1)}%` };
   }
@@ -361,12 +363,11 @@
     if (!fams.length) return '<p class="center">No one has signed up yet. Be the first!</p>';
     return fams.map((f, i) => {
       const d = dishOf(f), p = photo(f), tbd = !d || /^tbd$/i.test(d);
-      const stamp = f.hostOf === k ? ['host', 'Hosting'] : ans(f, k) === 'maybe' ? ['maybe', 'Maybe 🤞'] : tbd ? ['tbd', 'Dish TBD'] : ['', 'Nice list ✓'];
+      const note = f.hostOf === k ? 'Hosting' : ans(f, k) === 'maybe' ? 'Maybe' : '';
       return `<div class="item" style="--tilt:${[-1.2, .8, -.5, 1.1, -.9, .4][i % 6]}deg">
         <div class="ph ${p.cls}" style="${p.style}" role="img" aria-label="${esc(f.name)}">${p.inner}</div>
-        <span class="stamp ${stamp[0]}">${stamp[1]}</span>
         <div class="bd">
-          <div class="nm">${esc(f.name)}</div>
+          <div class="nm">${esc(f.name)}${note ? ` <span class="hn">· ${note}</span>` : ''}</div>
           <div class="dish ${tbd ? 'tbd' : ''}">${tbd ? 'Dish to be announced' : esc(d)}</div>
           <button class="fix" data-h="${esc(f.id)}">Not right? Change it →</button>
         </div>
