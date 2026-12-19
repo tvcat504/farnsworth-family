@@ -73,6 +73,17 @@
   .chip.todo { background: var(--redgrad); color: #fff; }
 
 
+
+  /* We love you, Aunt Missy */
+  .missy { margin-top: 30px; border-radius: 26px; overflow: hidden; color: #fff; text-align: center;
+    background: linear-gradient(180deg, #7a0c1e, #3b0610) padding-box, var(--metal) border-box; border: 4px solid transparent; box-shadow: 0 18px 40px rgba(26,24,24,.4); }
+  .missy .art { display: block; width: 100%; border-bottom: 3px solid var(--gold); }
+  .missy .bd { padding: 0 20px 24px; display: grid; gap: 10px; justify-items: center; }
+  .missy .face { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 5px solid var(--gold); margin-top: -75px; position: relative; box-shadow: 0 10px 24px rgba(0,0,0,.45); background: #2a050b; }
+  .missy h2 { font-size: clamp(30px, 5vw, 42px); color: var(--gold); }
+  .missy p { margin: 0; max-width: 640px; font-size: 19px; line-height: 1.5; font-weight: 600; }
+  .missy .paws { font-size: 26px; letter-spacing: 6px; }
+
   /* Santa's List: who's bringing what */
   .santa { margin-top: 30px; border-radius: 26px; padding: 22px 18px 24px; color: var(--ink);
     background: linear-gradient(180deg, #fbf4e2, #f1e2bd) padding-box, var(--metal) border-box; border: 4px solid transparent; box-shadow: 0 18px 40px rgba(26,24,24,.35); }
@@ -538,6 +549,19 @@
       </section>
 
       <section class="parties">${ORDER.map(partyCard).join('')}</section>
+
+      <section class="missy" id="missy">
+        <img class="art" src="../assets/art/xmas-missy-dogs.jpg?v=1" alt="Big rescue dogs in Santa hats and red sweaters holding a banner that says We Love You, Missy">
+        <div class="bd">
+          <!-- Missy's photo lives in the family photo Drive folder, not in this repo. -->
+          <img class="face" src="https://lh3.googleusercontent.com/d/19w1IX-_zwFv3OswH1iHhCQ7STiIqufno=w400" alt="Aunt Missy">
+          <h2>We Love You, Aunt Missy!</h2>
+          <p>Aunt Missy can’t be with us this Christmas. She’s resting up for heart surgery a few days after, and we are all praying for her. ❤️</p>
+          <p>Missy has rescued more big dogs than Santa has reindeer, so her pups made her a banner. Leave her a note on the Christmas message board below. She’ll love it!</p>
+          <a class="btn ghost" href="#board">💌 Leave Missy a note</a>
+          <div class="paws" aria-hidden="true">🐾 ❤️ 🐾</div>
+        </div>
+      </section>
 
       ${santaSection()}
 
