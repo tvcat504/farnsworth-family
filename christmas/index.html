@@ -234,7 +234,7 @@
   const ORDER = ['south'];
   const LOOK = {
     north: { icon: '🌲', art: '../assets/art/xmas-north.jpg?v=1', alt: 'A country farmhouse among tall pines with a glowing Christmas tree in the yard', tag: '🌲 Covington' },
-    south: { icon: '⚜️', art: '../assets/art/xmas-cats-house.jpg?v=1', alt: 'Cat’s house decorated for Christmas, with gold reindeer, red bows on the iron fence and a big oak out front', tag: '👑 Louis XIV Street' },
+    south: { icon: '⚜️', art: '../assets/art/xmas-cats-house.jpg?v=1', alt: 'Cat’s house decorated for Christmas, with gold reindeer, red bows on the iron fence and a big oak out front', tag: '⚜️ Louis XIV Street' },
   };
   const ANSWER = { yes: 'Coming', maybe: 'Maybe', stopby: 'Stopping by to say hi', no: 'Can’t make it' };
 
@@ -323,7 +323,10 @@
       if (j.ok) (j.data.households || []).forEach(f => { if (f.img) SLIDE[f.id] = f.img; });
     } catch (e) {}
   }
+  // Families with no Thanksgiving slide: a photo from the family photo Drive folder.
+  const PHOTO_URL = { mann: 'https://lh3.googleusercontent.com/d/1rQbvMTNnk2_1G0C0NPl8Z5asn3cDNP-l=w600' };
   function photo(f) {
+    if (PHOTO_URL[f.id]) return { cls: '', inner: '', style: `background-image:url('${PHOTO_URL[f.id]}');background-size:contain;background-position:50% 50%;background-color:#2a050b` };
     const b = PHOTO_BOX[f.id], img = SLIDE[f.id];
     if (!b || !img) return { cls: 'mono', style: '', inner: `<span>${esc((f.name || '?').trim().charAt(0))}</span>` };
     const i = .6, x = b[0] + i, y = b[1] + i * 1.6, w = b[2] - 2 * i, h = b[3] - 3.2 * i;
@@ -336,28 +339,6 @@
     const posX = (px * bw - 50) / (bw - 100) * 100, posY = (py * bh - 50) / (bh - 100) * 100;
     return { cls: '', inner: '', style: `background-image:url('${img.replace(/'/g, '')}');background-size:${bw.toFixed(1)}% ${bh.toFixed(1)}%;background-position:${posX.toFixed(1)}% ${posY.toFixed(1)}%` };
   }
-  const QUIPS = [
-    [/tbd|^\s*$/i, 'Still deciding? Even the possum is playing dead on this one. 👀'],
-    [/turkey/i, 'The dogs would like a word. 🐶'],
-    [/oyster/i, 'Very New Orleans of you. ⚜️'],
-    [/shrimp/i, 'Shrimply the best. The cats are VERY interested. 🐱'],
-    [/mirliton/i, 'A mirliton by any other name… is still a mirliton.'],
-    [/cabbage/i, 'Cabbage = money in the New Year. Santa approves. 💵'],
-    [/ham\b/i, 'Ham-tastic. The dogs are already sitting nicely. 🍖'],
-    [/mac and cheese|mac & cheese/i, 'The kids’ table salutes you.'],
-    [/green bean/i, 'A classic. Crunchy onions mandatory.'],
-    [/mashed/i, 'Gravy’s best friend.'],
-    [/cauliflower|veggie|vegetable|salad|brussels/i, 'Somebody brought a vegetable. Hero. 🥦'],
-    [/spinach/i, 'Popeye-approved. 💪'],
-    [/sweet potato/i, 'Sweet. Just like you.'],
-    [/stuffing|dressing/i, 'Stuffing: the real main event.'],
-    [/pie|pudding|cheesecake|dessert|cake|cookie/i, 'Dessert! The raccoons have been notified. 🦝'],
-    [/roll|bread/i, 'Carbs: the glue that holds families together. (Hide one from the raccoon.)'],
-    [/dip|appetizer|cheese/i, 'Snacks before the snacks. Respect.'],
-    [/cranberr/i, 'Keep it away from the cat. She will knock it off the table. 🐱'],
-    [/./, 'Checked twice. Sniffed once. Approved! 🐾'],
-  ];
-  const quip = d => (QUIPS.find(q => q[0].test(d || '')) || QUIPS[QUIPS.length - 1])[1];
   const dishOf = f => ((f.reply ? f.reply.dish : f.dish) || '').trim();
   function bringers(k) {
     const order = { yes: 0, maybe: 1 };
@@ -380,15 +361,13 @@
     if (!fams.length) return '<p class="center">No one has signed up yet. Be the first!</p>';
     return fams.map((f, i) => {
       const d = dishOf(f), p = photo(f), tbd = !d || /^tbd$/i.test(d);
-      const NICE = ['Nice list ✓', 'Good boy ✓', 'Purr-fect', 'Raccoon approved', 'Possum-ly perfect', 'Good girl ✓'];
-      const stamp = f.hostOf === k ? ['host', 'Hosting 👑'] : ans(f, k) === 'maybe' ? ['maybe', 'Maybe 🤞'] : tbd ? ['tbd', 'Dish TBD'] : ['', NICE[i % NICE.length]];
+      const stamp = f.hostOf === k ? ['host', 'Hosting'] : ans(f, k) === 'maybe' ? ['maybe', 'Maybe 🤞'] : tbd ? ['tbd', 'Dish TBD'] : ['', 'Nice list ✓'];
       return `<div class="item" style="--tilt:${[-1.2, .8, -.5, 1.1, -.9, .4][i % 6]}deg">
         <div class="ph ${p.cls}" style="${p.style}" role="img" aria-label="${esc(f.name)}">${p.inner}</div>
         <span class="stamp ${stamp[0]}">${stamp[1]}</span>
         <div class="bd">
           <div class="nm">${esc(f.name)}</div>
           <div class="dish ${tbd ? 'tbd' : ''}">${tbd ? 'Dish to be announced' : esc(d)}</div>
-          <div class="quip">${esc(quip(tbd ? '' : d))}</div>
           <button class="fix" data-h="${esc(f.id)}">Not right? Change it →</button>
         </div>
       </div>`;
@@ -445,7 +424,6 @@
             <span class="k">${f.hostOf === k ? 'Hosting · ' : ''}is bringing</span>
             <div class="nm">${esc(f.name)}</div>
             <div class="dish">${tbd ? 'Dish to be announced' : esc(d)}</div>
-            <div class="quip">${esc(quip(tbd ? '' : d))}</div>
           </div>
         </div>
         <div class="ctl"><button class="btn ghost" data-s="-1">‹ Back</button><button class="btn red" data-s="1">Next ›</button></div>`;
@@ -543,7 +521,7 @@
       <section class="hello">
         <div class="script">Merry Christmas!</div>
         <h1>The Whole Pack, One House</h1>
-        <p>One big Farnsworth Christmas this year, all together at Cat’s on Louis XIV Street. (Yes, like the king. Crowns optional.) 👑</p>
+        <p>One big Farnsworth Christmas this year, all together at Cat’s on Louis XIV Street.</p>
         <p class="nw"><b>${esc(ev.date)} · ${esc(ev.time)}</b></p>
         <img class="pack-art" src="../assets/art/xmas-possum-santa.jpg?v=1" alt="A possum dressed as Santa reading the Who’s Bringing What list, with raccoon elves carrying casseroles and a terrier carrying a present">
       </section>
