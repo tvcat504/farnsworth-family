@@ -76,6 +76,7 @@
   /* Santa's List: who's bringing what */
   .santa { margin-top: 30px; border-radius: 26px; padding: 22px 18px 24px; color: var(--ink);
     background: linear-gradient(180deg, #fbf4e2, #f1e2bd) padding-box, var(--metal) border-box; border: 4px solid transparent; box-shadow: 0 18px 40px rgba(26,24,24,.35); }
+  .pack-art { display: block; width: min(100%, 900px); margin: 16px auto 0; border-radius: 22px; border: 4px solid var(--gold); box-shadow: 0 16px 36px rgba(26,24,24,.4); }
   .santa-art { display: block; width: 100%; border-radius: 18px; border: 3px solid var(--gold); margin-bottom: 14px; }
   .santa .top { text-align: center; display: grid; gap: 4px; }
   .santa .top .script { font-size: clamp(46px, 9vw, 72px); line-height: 1; color: var(--red); }
@@ -218,11 +219,11 @@
   const app = document.getElementById('app');
   let DATA = null;
 
-  // North Shore first, the way Cat lists them. Each party gets its own look.
-  const ORDER = ['north', 'south'];
+  // Dec 18: one Christmas this year, at Cat's. (The North Shore party is off; its key stays in the data.)
+  const ORDER = ['south'];
   const LOOK = {
     north: { icon: '🌲', art: '../assets/art/xmas-north.jpg?v=1', alt: 'A country farmhouse among tall pines with a glowing Christmas tree in the yard', tag: '🌲 Covington' },
-    south: { icon: '⚜️', art: '../assets/art/xmas-south.jpg?v=1', alt: 'A New Orleans cottage with a wrought-iron balcony, garland and a gold fleur-de-lis wreath', tag: '⚜️ New Orleans' },
+    south: { icon: '⚜️', art: '../assets/art/xmas-cats-house.jpg?v=1', alt: 'Cat’s house decorated for Christmas, with gold reindeer, red bows on the iron fence and a big oak out front', tag: '👑 Louis XIV Street' },
   };
   const ANSWER = { yes: 'Coming', maybe: 'Maybe', stopby: 'Stopping by to say hi', no: 'Can’t make it' };
 
@@ -274,7 +275,7 @@
 
 
   // ---------- Dec 18: the South Shore party moved to Cat's house.
-  const SOUTH_NOW = { hosts: 'Cat', place: 'Cat’s house', address: '5967 Louis XIV Street, New Orleans, LA 70124', hostId: 'catherine' };
+  const SOUTH_NOW = { name: 'The Farnsworth Christmas', town: 'New Orleans', hosts: 'Cat', place: 'Cat’s house', address: '5967 Louis XIV Street, New Orleans, LA 70124', hostId: 'catherine' };
   function fix(d) {
     if (!d || !d.event) return d;
     (d.event.parties || []).forEach(p => { if (p.key === 'south') Object.assign(p, SOUTH_NOW); });
@@ -287,15 +288,16 @@
     ORDER.forEach(k => { t[k] = { coming: 0, maybe: 0, stopby: 0, no: 0, adults: 0, kids: 0 }; });
     (d.households || []).forEach(f => {
       const r = f.reply;
-      if (!r && !f.hostOf) { t.waiting++; return; }
+      if (!f.hostOf && !(r && r.south)) t.waiting++;
       ORDER.forEach(k => {
-        const a = r ? r[k] : (f.hostOf === k ? 'yes' : '');
+        const a = r && r[k] ? r[k] : (f.hostOf === k ? 'yes' : '');
         if (!a) return;
-        if (a === 'yes') { t[k].coming++; t[k].adults += r ? (+r.adults || 0) : parseCount(f.headcount, 'Adult'); t[k].kids += r ? (+r.kids || 0) : parseCount(f.headcount, 'Kid'); }
+        if (a === 'yes') { t[k].coming++; t[k].adults += r && r[k] ? (+r.adults || 0) : parseCount(f.headcount, 'Adult'); t[k].kids += r && r[k] ? (+r.kids || 0) : parseCount(f.headcount, 'Kid'); }
         else if (t[k][a] != null) t[k][a]++;
       });
     });
     d.totals = t;
+    if (d.event) d.event.extra = 'White Elephant! Bring one wrapped gift, $25 limit. (Re-gifting that thing from last year is highly encouraged.)';
     return d;
   }
 
@@ -324,13 +326,13 @@
     return { cls: '', inner: '', style: `background-image:url('${img.replace(/'/g, '')}');background-size:${bw.toFixed(1)}% ${bh.toFixed(1)}%;background-position:${posX.toFixed(1)}% ${posY.toFixed(1)}%` };
   }
   const QUIPS = [
-    [/tbd|^\s*$/i, 'Santa is still waiting on this one… 👀'],
-    [/turkey/i, 'The bird is the word. 🦃'],
+    [/tbd|^\s*$/i, 'Still deciding? Even the possum is playing dead on this one. 👀'],
+    [/turkey/i, 'The dogs would like a word. 🐶'],
     [/oyster/i, 'Very New Orleans of you. ⚜️'],
-    [/shrimp/i, 'Shrimply the best.'],
+    [/shrimp/i, 'Shrimply the best. The cats are VERY interested. 🐱'],
     [/mirliton/i, 'A mirliton by any other name… is still a mirliton.'],
     [/cabbage/i, 'Cabbage = money in the New Year. Santa approves. 💵'],
-    [/ham\b/i, 'Ham-tastic. 🍖'],
+    [/ham\b/i, 'Ham-tastic. The dogs are already sitting nicely. 🍖'],
     [/mac and cheese|mac & cheese/i, 'The kids’ table salutes you.'],
     [/green bean/i, 'A classic. Crunchy onions mandatory.'],
     [/mashed/i, 'Gravy’s best friend.'],
@@ -338,11 +340,11 @@
     [/spinach/i, 'Popeye-approved. 💪'],
     [/sweet potato/i, 'Sweet. Just like you.'],
     [/stuffing|dressing/i, 'Stuffing: the real main event.'],
-    [/pie|pudding|cheesecake|dessert|cake|cookie/i, 'Dessert. Nice list, no further questions. 😇'],
-    [/roll|bread/i, 'Carbs: the glue that holds families together.'],
+    [/pie|pudding|cheesecake|dessert|cake|cookie/i, 'Dessert! The raccoons have been notified. 🦝'],
+    [/roll|bread/i, 'Carbs: the glue that holds families together. (Hide one from the raccoon.)'],
     [/dip|appetizer|cheese/i, 'Snacks before the snacks. Respect.'],
-    [/cranberr/i, 'Canned or homemade? Santa won’t tell.'],
-    [/./, 'Checked twice. Nice list! ✅'],
+    [/cranberr/i, 'Keep it away from the cat. She will knock it off the table. 🐱'],
+    [/./, 'Checked twice. Sniffed once. Approved! 🐾'],
   ];
   const quip = d => (QUIPS.find(q => q[0].test(d || '')) || QUIPS[QUIPS.length - 1])[1];
   const dishOf = f => ((f.reply ? f.reply.dish : f.dish) || '').trim();
@@ -367,7 +369,8 @@
     if (!fams.length) return '<p class="center">No one has signed up yet. Be the first!</p>';
     return fams.map((f, i) => {
       const d = dishOf(f), p = photo(f), tbd = !d || /^tbd$/i.test(d);
-      const stamp = f.hostOf === k && !f.reply ? ['host', 'Hosting'] : f.hostOf === k ? ['host', 'Hosting'] : ans(f, k) === 'maybe' ? ['maybe', 'Maybe'] : tbd ? ['tbd', 'Dish TBD'] : ['', 'Nice ✓'];
+      const NICE = ['Nice list ✓', 'Good boy ✓', 'Purr-fect', 'Raccoon approved', 'Possum-ly perfect', 'Good girl ✓'];
+      const stamp = f.hostOf === k ? ['host', 'Hosting 👑'] : ans(f, k) === 'maybe' ? ['maybe', 'Maybe 🤞'] : tbd ? ['tbd', 'Dish TBD'] : ['', NICE[i % NICE.length]];
       return `<div class="item" style="--tilt:${[-1.2, .8, -.5, 1.1, -.9, .4][i % 6]}deg">
         <div class="ph ${p.cls}" style="${p.style}" role="img" aria-label="${esc(f.name)}">${p.inner}</div>
         <span class="stamp ${stamp[0]}">${stamp[1]}</span>
@@ -382,21 +385,18 @@
   }
   function santaBody() {
     const k = SANTA_TAB, dup = doubles(k);
-    return `${dup.length ? `<div class="alert">🧝 <b>Elf alert! Double trouble at the ${esc(party(k).name)}:</b><ul>${dup.join('')}</ul>Maybe one of you switch it up? Tap your card to change your dish.</div>` : ''}
+    return `${dup.length ? `<div class="alert">🦝 <b>Raccoon alert! Double trouble:</b><ul>${dup.join('')}</ul>Maybe one of you switch it up? Tap <b>Change it</b> on your card.</div>` : ''}
       <div class="list">${santaCards(k)}</div>`;
   }
   function santaSection() {
     return `
       <section class="santa" id="santa">
-        <img class="santa-art" src="../assets/art/xmas-santa.jpg?v=1" alt="Santa checking his list while an elf holds up a tower of cranberry sauce cans">
+        <img class="santa-art" src="../assets/art/xmas-possum-santa.jpg?v=1" alt="A possum dressed as Santa reading the Who’s Bringing What list, with raccoon elves carrying casseroles and a terrier carrying a present">
         <div class="top">
           <div class="script">Santa’s List</div>
           <h2>Who’s Bringing What</h2>
-          <p>Santa filled this in from <em>last year</em>, so please check yours! Making something different? Tap <b>Change it</b> so we don’t end up with five cranberry sauces.</p>
+          <p>Possum Santa filled this in from <em>last year</em>, so please check yours! Making something different? Tap <b>Change it</b> under your picture so we don’t end up with five cranberry sauces.</p>
           <button class="btn red play" id="play">▶ Play the slideshow</button>
-        </div>
-        <div class="tabs" role="group" aria-label="Pick a party">
-          ${['south', 'north'].map(k => `<button class="${k}" data-k="${k}" aria-pressed="${k === SANTA_TAB}">${LOOK[k].icon} ${esc(party(k).name)}</button>`).join('')}
         </div>
         <div id="santabody">${santaBody()}</div>
       </section>`;
@@ -532,8 +532,10 @@
       <p class="back"><a class="btn ghost" href="../">← All family events</a></p>
       <section class="hello">
         <div class="script">Merry Christmas!</div>
-        <h1>Two Christmases this year</h1>
-        <p>${esc(ev.date)} at ${esc(ev.time)} at both houses. Go to one, or say hi at both!</p>
+        <h1>The Whole Pack, One House</h1>
+        <p>One big Farnsworth Christmas this year, all together at Cat’s on Louis XIV Street. (Yes, like the king. Crowns optional.) 👑</p>
+        <p class="nw"><b>${esc(ev.date)} · ${esc(ev.time)}</b></p>
+        <img class="pack-art" src="../assets/art/xmas-pack.jpg?v=1" alt="Dogs, cats, raccoons and possums in Santa hats crowded around one big Christmas dinner table">
       </section>
 
       <section class="parties">${ORDER.map(partyCard).join('')}</section>
@@ -546,7 +548,7 @@
       <p class="sub">${t.waiting || 0} families still to hear from. It takes about a minute.</p>
       <div class="how" aria-label="How to RSVP">
         <div><b>1</b><span>Tap your family’s name below.</span></div>
-        <div><b>2</b><span>Tap an answer for each Christmas.</span></div>
+        <div><b>2</b><span>Tap Yes, Maybe or Can’t make it, and check your dish.</span></div>
         <div><b>3</b><span>Tap the red <em>Send my RSVP</em> button.</span></div>
       </div>
 
@@ -645,7 +647,7 @@
     }
 
     const state = {
-      north: ans(f, 'north'), south: ans(f, 'south'),
+      north: '', south: ans(f, 'south'),
       adults: r ? r.adults : parseCount(f.headcount, 'Adult'),
       kids: r ? r.kids : parseCount(f.headcount, 'Kid'),
     };
@@ -730,7 +732,7 @@
     $('form').addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('err');
-      if (!state.north && !state.south) { err.textContent = 'Please tap an answer for at least one of the two Christmases.'; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      if (!state.north && !state.south) { err.textContent = 'Please tap Yes, Maybe, Stopping by or Can’t make it.'; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       const coming = ORDER.some(k => ['yes', 'maybe', 'stopby'].includes(state[k]));
       if (coming && state.adults + state.kids === 0) { err.textContent = 'Please tap + to tell us how many are coming.'; err.hidden = false; return; }
       err.hidden = true;

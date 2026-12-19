@@ -3,7 +3,7 @@
 The family website: farnsworthfamilies.com
 
 - `index.html`: family home page (calendar, birthdays, movies, photos, photo/video uploads, the Family Chalkboard, Farnsworths in Heaven)
-- `christmas/`: Christmas 2026, two parties (North Shore at Debbie & Joe's, South Shore at Cat's) with one RSVP for both
+- `christmas/`: Christmas 2026, one party at Cat's (the North Shore party was called off on Dec 18), with Santa's List showing each family's picture next to their dish
 - `thanksgiving/`: Thanksgiving 2026 RSVP page and slideshow (now under Past Events)
 - Family photos live in Cat's Google Drive folder "Farnsworth Website Photos (drop photos here)" and the movie list lives in the backend, so neither is stored in this repo.
 - `assets/`: shared look (black, gold and red) and the logo and settings

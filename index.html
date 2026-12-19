@@ -40,6 +40,8 @@
   .shore .t { justify-self: start; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--black); background: var(--metal-soft); border-radius: 999px; padding: 3px 12px; }
   .shore h3 { font-size: clamp(24px, 3.4vw, 30px); }
   .shore p { margin: 0; font-size: 18px; font-weight: 700; }
+  .shores.one { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-left: auto; margin-right: auto; }
+  .shores.one .shore .pic { aspect-ratio: 4 / 3; }
   .past .tile .pic img { object-fit: contain; }
 
   /* Calendar */
@@ -213,18 +215,14 @@
     <div class="txt">
       <span class="date">Friday, Dec 25 · 1:00 PM</span>
       <h2 class="goldtext">Christmas 2026</h2>
-      <p>Two Christmases this year! North Shore at Debbie &amp; Joe’s in Covington, and South Shore at Cat’s in New Orleans. Go to one, or say hi at both.</p>
+      <p>One big Farnsworth Christmas this year, all together at Cat’s on Louis XIV Street. (Yes, like the king. Crowns optional.) Check Santa’s List to see who’s bringing what!</p>
       <span class="btn red">RSVP for Christmas →</span>
     </div>
   </a>
-  <section class="shores" aria-label="The two Christmas parties">
-    <a class="shore north" href="christmas/#north">
-      <div class="pic"><img src="assets/art/xmas-north.jpg?v=1" alt="A country farmhouse among tall pines with a glowing Christmas tree in the yard"></div>
-      <div class="body"><span class="t">🌲 Covington</span><h3 class="goldtext">North Shore Christmas</h3><p>At Debbie &amp; Joe’s · 1:00 PM</p></div>
-    </a>
+  <section class="shores one" aria-label="Where Christmas is">
     <a class="shore south" href="christmas/#south">
-      <div class="pic"><img src="assets/art/xmas-south.jpg?v=1" alt="A New Orleans cottage with a wrought-iron balcony, garland and a gold fleur-de-lis wreath"></div>
-      <div class="body"><span class="t">⚜️ New Orleans</span><h3 class="goldtext">South Shore Christmas</h3><p>At Cat’s · 1:00 PM</p></div>
+      <div class="pic"><img src="assets/art/xmas-cats-house.jpg?v=1" alt="Cat’s house decorated for Christmas, with gold reindeer and red bows on the iron fence"></div>
+      <div class="body"><span class="t">👑 Louis XIV Street</span><h3 class="goldtext">The Whole Pack, One House</h3><p>At Cat’s · Christmas Day · 1:00 PM</p></div>
     </a>
   </section>
 
