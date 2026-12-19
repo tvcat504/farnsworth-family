@@ -27,6 +27,7 @@
   .feature p { margin: 0; font-size: 19px; }
   .feature .btn { justify-self: start; }
   .feature .art img { display: block; width: 100%; aspect-ratio: 1.25; object-fit: contain; position: relative; }
+  .feature .art img.pack { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; border: 3px solid var(--gold); }
 
   /* The two Christmas parties, right under the feature */
   .shores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
@@ -211,7 +212,7 @@
   <p class="lede">One place for every Farnsworth get-together: dates, birthdays, who’s coming, who’s bringing what, and the photos and movies afterward.</p>
 
   <a class="feature sheen" href="christmas/">
-    <div class="art"><img class="anim-wiggle" src="assets/art/xmas.jpg" alt="Santa laughing at two elves tangled in Christmas lights"></div>
+    <div class="art"><img class="pack" src="assets/art/xmas-pack.jpg?v=1" alt="Dogs, cats, raccoons and possums in Santa hats crowded around one big Christmas dinner table"></div>
     <div class="txt">
       <span class="date">Friday, Dec 25 · 1:00 PM</span>
       <h2 class="goldtext">Christmas 2026</h2>
