@@ -29,21 +29,64 @@
   .feature .art img { display: block; width: 100%; aspect-ratio: 1.25; object-fit: contain; position: relative; }
   .feature .art img.pack { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; border: 3px solid var(--gold); }
 
-  /* The two Christmas parties, right under the feature */
-  .shores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-  .shore { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; text-decoration: none; color: var(--pale); border: 4px solid transparent; box-shadow: 0 14px 32px rgba(26,24,24,.35); transition: transform .15s ease; }
-  .shore:hover { transform: translateY(-3px); }
-  .shore.north { background: linear-gradient(180deg, #17402a, #0d2617) padding-box, var(--metal) border-box; }
-  .shore.south { background: linear-gradient(180deg, #5c0a17, #2a050b) padding-box, var(--metal) border-box; }
-  .shore .pic { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 3px solid var(--gold); }
-  .shore .pic img { width: 100%; height: 100%; object-fit: cover; }
-  .shore .body { padding: 12px 18px 18px; display: grid; gap: 4px; }
-  .shore .t { justify-self: start; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--black); background: var(--metal-soft); border-radius: 999px; padding: 3px 12px; }
-  .shore h3 { font-size: clamp(24px, 3.4vw, 30px); }
-  .shore p { margin: 0; font-size: 18px; font-weight: 700; }
-  .shores.one { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-left: auto; margin-right: auto; }
-  .shores.one .shore .pic { aspect-ratio: 4 / 3; }
+  /* Missy: the update, the family heart, the banner from the dogs, and notes from everyone */
+  .mu { border: 4px solid transparent; border-radius: 28px; overflow: hidden; background: var(--paper) padding-box, var(--metal) border-box; box-shadow: 0 18px 44px rgba(26,24,24,.4); }
+  .mu .banner { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 30px; align-items: center; padding: 34px 64px 30px 40px; background: #C20A1F; border-bottom: 4px solid var(--gold); }
+  .banner .shout { margin: 0 0 54px; font-family: var(--serif); font-weight: 900; font-size: clamp(42px, 6.2vw, 68px); line-height: 1.04; color: #fff; text-wrap: balance; position: relative; z-index: 1; }
+  .banner .hrt { width: 100%; height: auto; display: block; overflow: visible; }
+  .banner .line { fill: none; stroke: var(--gold-hi); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: mu-draw 2.6s ease-out both; }
+  @keyframes mu-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .banner .line { animation: none; } }
+  .mu .story { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 36px; padding: 34px 36px 38px; align-items: start; }
+  .mu .post h2 { font-size: clamp(30px, 4.6vw, 42px); line-height: 1.12; text-wrap: balance; }
+  .mu .by { margin: 8px 0 20px; font-size: 16px; font-weight: 700; color: var(--red-deep); }
+  .mu .post p.t { margin: 0 0 16px; font-size: 20px; line-height: 1.62; }
+  .mu .post p.t:last-child { margin-bottom: 0; font-family: var(--serif); font-weight: 700; font-size: 27px; line-height: 1.3; color: var(--red-deep); }
+  .mu .wait { font-size: 19px; }
+  .mu .older { margin-top: 26px; border-top: 2px solid var(--gold); padding-top: 14px; }
+  .mu .older summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
+  .mu .older .post { padding: 14px 0 6px; }
+  .mu .older .post h2 { font-size: 26px; }
+  .prints { display: grid; gap: 0; justify-items: center; }
+  .prints img { width: 268px; height: 330px; object-fit: cover; object-position: 50% 20%; background: #e8d9bb; border: 10px solid #fff; border-bottom-width: 26px; box-shadow: 0 10px 24px rgba(60,30,0,.32); }
+  .prints img:nth-child(1) { transform: rotate(-3deg) translateX(-8px); z-index: 1; }
+  .prints img:nth-child(2) { transform: rotate(3deg) translateX(14px); margin-top: 2px; z-index: 2; }
+  .prints img:nth-child(3) { transform: rotate(-2deg) translateX(-8px); margin-top: 2px; z-index: 3; }
+  .fam { text-align: center; color: #fff; padding: 36px 20px 40px; border-top: 4px solid var(--gold); background: radial-gradient(ellipse 80% 70% at 50% 45%, #8d1428 0%, #5c0a17 60%, #3d0610 100%); }
+  .fam h2 { color: var(--gold-hi); font-size: clamp(28px, 4.6vw, 42px); text-wrap: balance; }
+  .fam p { margin: 8px auto 0; max-width: 620px; font-size: 19px; font-weight: 600; }
+  .fam img { width: 100%; max-width: 700px; height: auto; aspect-ratio: 1574 / 1351; margin: 24px auto 26px; }
+
+  .dogs { margin-top: 26px; border: 4px solid transparent; border-radius: 28px; overflow: hidden; text-align: center; color: #fff; background: linear-gradient(180deg, #7a0c1e, #4a0713) padding-box, var(--metal) border-box; box-shadow: 0 18px 44px rgba(26,24,24,.4); }
+  .dogs img { width: 100%; border-bottom: 3px solid var(--gold); }
+  .dogs .bd { padding: 22px 22px 28px; display: grid; gap: 12px; justify-items: center; }
+  .dogs h2 { color: var(--gold); font-size: clamp(28px, 4.6vw, 40px); }
+  .dogs p { margin: 0; max-width: 640px; font-size: 19px; font-weight: 600; }
+
+  .notes { margin-top: 26px; padding: 32px 34px 34px; border-radius: 28px; scroll-margin-top: 14px; }
+  .notes > h2 { font-size: clamp(30px, 4.8vw, 42px); text-align: center; }
+  .notes > .lead { text-align: center; margin: 8px auto 22px; max-width: 620px; font-weight: 600; }
+  .nform { display: grid; gap: 14px; max-width: 720px; margin: 0 auto; }
+  .nform label { display: grid; gap: 6px; font-size: 17px; font-weight: 700; }
+  .nform input[type="text"], .nform textarea { font: inherit; font-size: 20px; padding: 13px 15px; border-radius: 14px; border: 2px solid var(--gold-dark); background: #fff; color: var(--ink); width: 100%; }
+  .nform textarea { min-height: 128px; resize: vertical; line-height: 1.45; }
+  .quick { display: flex; flex-wrap: wrap; gap: 10px; }
+  .quick button { min-height: 48px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--gold-dark); background: #fff; color: var(--red-deep); font-weight: 700; font-size: 17px; cursor: pointer; }
+  .quick button:hover { background: #fff3f4; border-color: var(--red); }
+  .nstat { margin: 0; font-weight: 700; min-height: 1.5em; text-align: center; }
+  .nstat.ok { color: var(--ok); } .nstat.bad { color: var(--red-deep); }
+  .nlist { columns: 2; column-gap: 18px; margin-top: 14px; }
+  .nlist .n1 { break-inside: avoid; margin: 0 0 18px; background: #fff; border-radius: 4px 18px 18px 18px; border: 1px solid rgba(159,116,62,.4); border-top: 5px solid var(--red); padding: 16px 18px; box-shadow: 0 6px 16px rgba(80,50,10,.14); }
+  .nlist .n1.new { border-top-color: var(--gold-dark); background: #fffaf0; }
+  .nlist .tx { font-size: 19px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .nlist .wh { margin-top: 10px; font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--red-deep); }
+  .nlist .wh span { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink-soft); margin-left: 8px; }
+  .nlist .empty { column-span: all; text-align: center; }
+  .nmore { display: flex; justify-content: center; }
+  .nmore[hidden] { display: none; }
+
   .past .tile .pic img { object-fit: contain; }
+  .past .tile .pic img.full { object-fit: cover; }
 
   /* Calendar */
   .tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
@@ -183,7 +226,16 @@
 
   @media (max-width: 720px) {
     .feature { grid-template-columns: 1fr; }
-    .shores { grid-template-columns: 1fr; }
+    .mu .banner { grid-template-columns: 1fr; gap: 26px; padding: 26px 20px 28px; text-align: center; }
+    .banner .shout { order: 2; margin: 0; font-size: clamp(36px, 10.5vw, 52px); }
+    .banner .hrt { width: min(270px, 74vw); margin: 0 auto; }
+    .mu .story { grid-template-columns: 1fr; gap: 26px; padding: 24px 20px 28px; }
+    .prints { grid-template-columns: repeat(3, minmax(0, 1fr)); order: -1; }
+    .prints img { width: 112%; max-width: none; height: auto; aspect-ratio: .84; border-width: 5px; border-bottom-width: 13px; }
+    .prints img:nth-child(1) { transform: rotate(-4deg); } .prints img:nth-child(2) { transform: rotate(2deg) translateY(6px); margin-top: 0; } .prints img:nth-child(3) { transform: rotate(4deg); margin-top: 0; }
+    .fam { padding: 28px 10px 32px; }
+    .notes { padding: 26px 18px 26px; }
+    .nlist { columns: 1; }
     .feature .art { padding: 14px 14px 0; }
     .feature .txt { padding: 14px 22px 24px; }
     .bday { grid-template-columns: 1fr; }
@@ -211,20 +263,57 @@
 
   <p class="lede">One place for every Farnsworth get-together: dates, birthdays, who’s coming, who’s bringing what, and the photos and movies afterward.</p>
 
-  <a class="feature sheen" href="christmas/">
-    <div class="art"><img class="pack" src="assets/art/xmas-pack.jpg?v=1" alt="Dogs, cats, raccoons and possums in Santa hats crowded around one big Christmas dinner table"></div>
-    <div class="txt">
-      <span class="date">Friday, Dec 25 · 1:00 PM</span>
-      <h2 class="goldtext">Christmas 2026</h2>
-      <p>One big Farnsworth Christmas this year, all together at Cat’s on Louis XIV Street. Check Santa’s List to see who’s bringing what!</p>
-      <span class="btn red">RSVP for Christmas →</span>
+  <!-- Missy's update. The words, her photos and the family heart are NOT in this repo: the text is a row in the
+       "Family chalkboard" sheet tab (its When cell starts with "update "), and the pictures are in Cat's Drive. -->
+  <article class="mu" id="missy">
+    <header class="banner">
+      <p class="shout">Missy’s heart surgery was a success!</p>
+      <svg class="hrt" viewBox="0 0 400 384" role="img" aria-label="Missy’s smiling photo inside a gold heart">
+        <defs><clipPath id="hclip"><path d="M200 366C60 268 12 200 12 122 12 57 60 14 115 14c40 0 70 20 85 50 15-30 45-50 85-50 55 0 103 43 103 108 0 78-48 146-188 244Z"/></clipPath></defs>
+        <image href="https://lh3.googleusercontent.com/d/1hLJefeQJx2muSqJ5gysj6KJCva0GBmyW=w980" x="8" y="8" width="384" height="368" preserveAspectRatio="xMidYMid slice" clip-path="url(#hclip)"/>
+        <path class="line" pathLength="1" d="M-1000 366H-190l16-34 24 62 18-44 10 16H200C60 268 12 200 12 122 12 57 60 14 115 14c40 0 70 20 85 50 15-30 45-50 85-50 55 0 103 43 103 108 0 78-48 146-188 244H1200"/>
+      </svg>
+    </header>
+    <div class="story">
+      <div id="mpost" aria-live="polite"><p class="wait">Opening the latest from Cat…</p></div>
+      <div class="prints">
+        <img src="https://lh3.googleusercontent.com/d/1INjs1pP7tYCRWTip4WK5YjWLRI9AfJQg=w600" alt="Missy smiling">
+        <img src="https://lh3.googleusercontent.com/d/1sxQkSpCuAUJfYIkDvbgynqk_gXKozrQw=w600" alt="Missy and Troy with their arms around each other">
+        <img src="https://lh3.googleusercontent.com/d/19w1IX-_zwFv3OswH1iHhCQ7STiIqufno=w600" alt="Missy at a family get-together">
+      </div>
     </div>
-  </a>
-  <section class="shores one" aria-label="Where Christmas is">
-    <a class="shore south" href="christmas/#south">
-      <div class="pic"><img src="assets/art/xmas-cats-house.jpg?v=1" alt="Cat’s house decorated for Christmas, with gold reindeer and red bows on the iron fence"></div>
-      <div class="body"><span class="t">⚜️ Louis XIV Street</span><h3 class="goldtext">The Whole Pack, One House</h3><p>At Cat’s · Christmas Day · 1:00 PM</p></div>
-    </a>
+    <div class="fam">
+      <h2>Missy, your whole family is right here with you</h2>
+      <img src="https://lh3.googleusercontent.com/d/1qDNF3DvS9zNu8dzhxpKYCkrY8nb7urGV=w1400-rw" loading="lazy" alt="Pictures of the Farnsworth families arranged in the shape of a heart, with Missy in the middle">
+      <a class="btn red" href="#missy-notes">❤️ Leave Missy a note</a>
+    </div>
+  </article>
+
+  <section class="dogs">
+    <img src="assets/art/xmas-missy-dogs.jpg?v=1" alt="Big rescue dogs in red sweaters holding a banner that says We Love You, Missy">
+    <div class="bd">
+      <h2>We Love You, Aunt Missy!</h2>
+      <p>Missy has rescued more big dogs than Santa has reindeer, so some pups decided to make her a banner.</p>
+    </div>
+  </section>
+
+  <section class="card notes" id="missy-notes">
+    <h2>Notes for Missy</h2>
+    <p class="lead">Send her some love. Everyone with the link can read these, and they’ll be here whenever she’s ready.</p>
+    <form class="nform" id="nform" novalidate>
+      <label>Your name<input type="text" id="nname" maxlength="60" autocomplete="name"></label>
+      <label>Your note<textarea id="ntext" maxlength="580"></textarea></label>
+      <div class="quick" role="group" aria-label="Tap one to add it to your note">
+        <button type="button">We love you, Missy! ❤️</button>
+        <button type="button">Praying for you 🙏</button>
+        <button type="button">So glad it went well!</button>
+      </div>
+      <input type="text" id="nweb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn red block" type="submit" id="nsend">Post my note</button>
+      <p class="nstat" id="nstat" role="status" aria-live="polite"></p>
+    </form>
+    <div class="nlist" id="nlist"><p class="empty">Loading everyone’s notes…</p></div>
+    <div class="nmore" id="nmore" hidden><button type="button" class="btn ghost">Show all the notes</button></div>
   </section>
 
   <div class="ribbon" id="calendar"><h2>Family Calendar</h2></div>
@@ -268,6 +357,10 @@
 
   <div class="ribbon"><h2>Past Events</h2></div>
   <section class="soon past">
+    <a class="tile well" href="christmas/">
+      <div class="pic"><img class="full" src="assets/art/xmas-pack.jpg?v=1" alt="Dogs, cats, raccoons and possums in Santa hats crowded around one big Christmas dinner table"></div>
+      <div class="body"><h3 class="goldtext">Christmas 2026</h3><p>Friday, Dec 25 at Cat’s house. See Santa’s List and who came.</p></div>
+    </a>
     <a class="tile well" href="thanksgiving/">
       <div class="pic"><img src="assets/art/tg-poster.jpg" alt="A goofy cartoon turkey in a pilgrim hat giving a thumbs-up and holding a pie"></div>
       <div class="body"><h3 class="goldtext">Thanksgiving 2026</h3><p>Thursday, Nov 26 at Cat’s house. See the slideshow and who came.</p></div>
@@ -482,22 +575,90 @@
       CAL = j.data.calendar || [];
       PHOTOS = j.data.photos || [];
       BOARD = j.data.board || [];
-      renderList(); renderPhotos(); renderVideos(j.data.videos); renderBoard();
+      renderList(); renderPhotos(); renderVideos(j.data.videos); renderBoard(); renderMissy();
       if (!document.getElementById('cal-month').hidden) renderMonth();
     } catch (e) {
       document.getElementById('cal-list').innerHTML = '<p class="center">The calendar didn’t load just now. Please refresh in a minute.</p>';
       grid.innerHTML = '<p class="center" style="grid-column:1/-1">Photos didn’t load just now. Please refresh in a minute.</p>';
       document.getElementById('cmsgs').innerHTML = '<p class="empty">The chalkboard didn’t load just now. Please refresh in a minute.</p>';
+      if (!MSHOWN) document.getElementById('mpost').innerHTML = '<p class="wait">The update didn’t load just now. Please refresh the page, or call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.</p>';
+      document.getElementById('nlist').innerHTML = '<p class="empty">The notes didn’t load just now. Please refresh the page.</p>';
     }
   }
+
+  // ---------- Missy: updates and notes
+  // Both are rows in the "Family chalkboard" sheet tab.
+  //   Update: the When cell is typed as text, "update 2026-12-29T18:20:00-06:00". The site's forms always save a real
+  //           date there, so nobody can post a fake update from the page. First line = title, then the paragraphs.
+  //   Note:   an ordinary chalkboard post whose message starts with MTAG.
+  const MTAG = '[For Missy] ';
+  function isUpdate(m) { return /^update\s/i.test(m.when); }
+  function isNote(m) { return !isUpdate(m) && String(m.text).indexOf(MTAG) === 0; }
+  let MSHOWN = false, NALL = false;
+  function updateHtml(m) {
+    const lines = String(m.text).replace(/\r/g, '').split('\n').map(x => x.trim()).filter(Boolean);
+    const d = new Date(String(m.when).replace(/^update\s+/i, ''));
+    const day = isNaN(d) ? '' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' });
+    return `<div class="post"><h2>${esc(lines[0] || '')}</h2><p class="by">From ${esc(m.name)}${day ? ', ' + esc(day) : ''}</p>${lines.slice(1).map(x => `<p class="t">${esc(x)}</p>`).join('')}</div>`;
+  }
+  function paintUpdates(list) {
+    if (!list.length) return;
+    MSHOWN = true;
+    document.getElementById('mpost').innerHTML = updateHtml(list[0]) +
+      (list.length > 1 ? `<details class="older"><summary>Earlier updates (${list.length - 1})</summary>${list.slice(1).map(updateHtml).join('')}</details>` : '');
+  }
+  function renderMissy(fresh) {
+    const ups = BOARD.filter(isUpdate).sort((a, b) => (a.when < b.when ? 1 : -1));
+    if (ups.length) { paintUpdates(ups); try { localStorage.setItem('ff-missy', JSON.stringify(ups)); } catch (e) {} }
+    else document.getElementById('mpost').innerHTML = '<p class="wait">Updates on Missy will show here.</p>';
+    const notes = BOARD.filter(isNote), LIMIT = 8;
+    document.getElementById('nlist').innerHTML = notes.length
+      ? notes.slice(0, NALL ? notes.length : LIMIT).map((m, i) => `<div class="n1${fresh && i === 0 ? ' new' : ''}"><div class="tx">${esc(String(m.text).slice(MTAG.length))}</div><div class="wh">${esc(m.name)}<span>${esc(when(m.when))}</span></div></div>`).join('')
+      : '<p class="empty">Be the first to leave her a note.</p>';
+    const more = document.getElementById('nmore');
+    more.hidden = NALL || notes.length <= LIMIT;
+    more.firstElementChild.textContent = 'Show all ' + notes.length + ' notes';
+  }
+  document.getElementById('nmore').firstElementChild.onclick = () => { NALL = true; renderMissy(); };
+  // Show the last update this person saw right away while the newest one loads.
+  try { paintUpdates(JSON.parse(localStorage.getItem('ff-missy') || '[]')); } catch (e) {}
+  const nn = document.getElementById('nname'), nt = document.getElementById('ntext');
+  try { nn.value = localStorage.getItem('ff-name') || ''; } catch (e) {}
+  document.querySelector('.quick').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (nt.value.indexOf(b.textContent) < 0) nt.value = (nt.value.trim() ? nt.value.trim() + ' ' : '') + b.textContent;
+    (nn.value.trim() ? nt : nn).focus({ preventScroll: true });
+  });
+  document.getElementById('nform').addEventListener('submit', async e => {
+    e.preventDefault();
+    const st = document.getElementById('nstat'), btn = document.getElementById('nsend');
+    const name = nn.value.trim(), text = nt.value.trim();
+    st.className = 'nstat bad';
+    if (!name) { st.textContent = 'Please add your name so Missy knows who it’s from.'; nn.focus(); return; }
+    if (!text) { st.textContent = 'Please write a note, or tap one of the quick ones.'; nt.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Posting…'; st.textContent = '';
+    try {
+      const j = await (await fetch(API, { method: 'POST', body: JSON.stringify({ kind: 'chalk', name: name, text: MTAG + text, website: document.getElementById('nweb').value }) })).json();
+      if (!j.ok) throw new Error(j.error || '');
+      BOARD = (j.data && j.data.board) || BOARD; renderMissy(true);
+      try { localStorage.setItem('ff-name', name); } catch (x) {}
+      nt.value = '';
+      st.className = 'nstat ok'; st.textContent = '❤️ Your note is posted.';
+    } catch (ex) {
+      st.textContent = 'Your note didn’t post. Please try again, or text it to Cat at (504) 416-7032.';
+    }
+    btn.disabled = false; btn.textContent = 'Post my note';
+  });
+
   load();
 
   // ---------- chalkboard
   const when = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
   function renderBoard() {
     const box = document.getElementById('cmsgs');
-    box.innerHTML = BOARD.length
-      ? BOARD.map(m => `<div class="note"><span class="who">${esc(m.name)}</span><span class="when">${esc(when(m.when))}</span><div class="txt">${esc(m.text)}</div></div>`).join('')
+    const chalk = BOARD.filter(m => !isUpdate(m) && !isNote(m));
+    box.innerHTML = chalk.length
+      ? chalk.map(m => `<div class="note"><span class="who">${esc(m.name)}</span><span class="when">${esc(when(m.when))}</span><div class="txt">${esc(m.text)}</div></div>`).join('')
       : '<p class="empty">Nothing on the board yet. Chalk something up!</p>';
   }
   const cn = document.getElementById('cname'), ct = document.getElementById('ctext');
