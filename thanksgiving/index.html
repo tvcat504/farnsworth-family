@@ -172,7 +172,7 @@
 
   // ---------- data
   async function load() {
-    if (!API) { showError('The RSVP page isn’t switched on yet. Please check back soon, or call or text Cat.'); return; }
+    if (!API) { showError('The RSVP page isn’t switched on yet. Please check back soon, or call or text Catherine.'); return; }
     try {
       const r = await fetch(API, { cache: 'no-store' });
       const j = await r.json();
@@ -180,7 +180,7 @@
       DATA = j.data;
       render();
     } catch (e) {
-      showError('We couldn’t load the RSVP list just now. Please refresh the page in a minute, or call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.');
+      showError('We couldn’t load the RSVP list just now. Please refresh the page in a minute, or call or text Catherine at <a href="tel:+15044167032">(504) 416-7032</a>.');
     }
   }
   function showError(html) {
@@ -212,7 +212,7 @@
                 : `<h1 class="center">Thanksgiving 2026</h1>`}
         <div class="card when">
           <div class="big">${esc(ev.date)} · ${esc(ev.time)}</div>
-          <div><b>${esc(ev.place)}:</b> <a href="https://maps.google.com/?q=${encodeURIComponent(ev.address)}" target="_blank" rel="noopener">${esc(ev.address)}</a></div>
+          <div><b>${esc(String(ev.place).replace(/\bCat\b/g, 'Catherine'))}:</b> <a href="https://maps.google.com/?q=${encodeURIComponent(ev.address)}" target="_blank" rel="noopener">${esc(ev.address)}</a></div>
           <div class="row" style="justify-content:center">
             <a class="btn ghost" href="${calLink(ev)}" target="_blank" rel="noopener">📅 Add to my calendar</a>
           </div>
@@ -251,7 +251,7 @@
         <p style="margin:6px 0 0"><a href="${PDF}" target="_blank" rel="noopener"><b>Open the printable PDF</b></a> of the whole slideshow.</p>
       </section>
 
-      <footer class="foot">Stuck? Call or text Cat at <a href="tel:+15044167032">${esc(ev.phone)}</a> and she’ll fill it in for you.</footer>`;
+      <footer class="foot">Stuck? Call or text Catherine at <a href="tel:+15044167032">${esc(ev.phone)}</a> and she’ll fill it in for you.</footer>`;
     app.querySelectorAll('.fam').forEach(b => b.addEventListener('click', () => go({ h: b.dataset.h })));
     wireBoard();
     app.querySelectorAll('a[href^="?show"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go({ show: 0 }); }));
@@ -350,7 +350,7 @@
 
         <label class="f" id="dishwrap">
           <span>What are you bringing?</span>
-          <em>${f.dish ? 'This is what’s on your slide. Change it if it’s wrong.' : 'Type your dish and Cat will add a photo of it.'}</em>
+          <em>${f.dish ? 'This is what’s on your slide. Change it if it’s wrong.' : 'Type your dish and Catherine will add a photo of it.'}</em>
           <input type="text" id="dish" maxlength="300" autocomplete="off" value="${esc(r && r.dish ? r.dish : f.dish)}">
         </label>
 
@@ -360,14 +360,14 @@
         </label>
 
         <label class="f">
-          <span>Notes for Cat</span>
-          <em>Only Cat sees this. Want a newer photo on your slide? Say so here.</em>
+          <span>Notes for Catherine</span>
+          <em>Only Catherine sees this. Want a newer photo on your slide? Say so here.</em>
           <textarea id="notes" maxlength="1500"></textarea>
         </label>
 
         <div id="err" class="err" hidden></div>
         <button class="btn red block" id="send" type="submit" style="min-height:72px;font-size:23px">Send my RSVP</button>
-        <p class="center muted" style="font-size:16px;margin-top:8px">Stuck? Call or text Cat at <a href="tel:+15044167032">${esc(DATA.event.phone)}</a>.</p>
+        <p class="center muted" style="font-size:16px;margin-top:8px">Stuck? Call or text Catherine at <a href="tel:+15044167032">${esc(DATA.event.phone)}</a>.</p>
       </form>`;
 
     const $ = id => document.getElementById(id);
@@ -410,7 +410,7 @@
         DATA = j.data;
         go({ h: f.id, done: 1 });
       } catch (ex) {
-        err.innerHTML = esc(ex && ex.message && ex.message.length < 140 ? ex.message : 'That didn’t go through.') + ' Please try again, or call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.';
+        err.innerHTML = esc(ex && ex.message && ex.message.length < 140 ? ex.message : 'That didn’t go through.') + ' Please try again, or call or text Catherine at <a href="tel:+15044167032">(504) 416-7032</a>.';
         err.hidden = false;
         btn.disabled = false; btn.textContent = 'Send my RSVP';
       }

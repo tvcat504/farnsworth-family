@@ -231,11 +231,11 @@
   const app = document.getElementById('app');
   let DATA = null;
 
-  // Dec 18: one Christmas this year, at Cat's. (The North Shore party is off; its key stays in the data.)
+  // Dec 18: one Christmas this year, at Catherine's. (The North Shore party is off; its key stays in the data.)
   const ORDER = ['south'];
   const LOOK = {
     north: { icon: '🌲', art: '../assets/art/xmas-north.jpg?v=1', alt: 'A country farmhouse among tall pines with a glowing Christmas tree in the yard', tag: '🌲 Covington' },
-    south: { icon: '⚜️', art: '../assets/art/xmas-cats-house.jpg?v=1', alt: 'Cat’s house decorated for Christmas, with gold reindeer, red bows on the iron fence and a big oak out front', tag: '⚜️ Louis XIV Street' },
+    south: { icon: '⚜️', art: '../assets/art/xmas-cats-house.jpg?v=1', alt: 'Catherine’s house decorated for Christmas, with gold reindeer, red bows on the iron fence and a big oak out front', tag: '⚜️ Louis XIV Street' },
   };
   const ANSWER = { yes: 'Coming', maybe: 'Maybe', stopby: 'Stopping by to say hi', no: 'Can’t make it' };
 
@@ -286,8 +286,8 @@
   }
 
 
-  // ---------- Dec 18: the South Shore party moved to Cat's house.
-  const SOUTH_NOW = { name: 'The Farnsworth Christmas', town: 'New Orleans', hosts: 'Cat', place: 'Cat’s house', address: '5967 Louis XIV Street, New Orleans, LA 70124', hostId: 'catherine' };
+  // ---------- Dec 18: the South Shore party moved to Catherine's house.
+  const SOUTH_NOW = { name: 'The Farnsworth Christmas', town: 'New Orleans', hosts: 'Catherine', place: 'Catherine’s house', address: '5967 Louis XIV Street, New Orleans, LA 70124', hostId: 'catherine' };
   function fix(d) {
     if (!d || !d.event) return d;
     (d.event.parties || []).forEach(p => { if (p.key === 'south') Object.assign(p, SOUTH_NOW); });
@@ -439,7 +439,7 @@
 
   // ---------- data
   async function load() {
-    if (!API) { showError('The RSVP page isn’t switched on yet. Please check back soon, or call or text Cat.'); return; }
+    if (!API) { showError('The RSVP page isn’t switched on yet. Please check back soon, or call or text Catherine.'); return; }
     try {
       const pics = loadPhotos();
       const r = await fetch(API + '?event=' + EVENT_KEY, { cache: 'no-store' });
@@ -449,7 +449,7 @@
       DATA = fix(j.data);
       render();
     } catch (e) {
-      showError('We couldn’t load the Christmas page just now. Please refresh the page in a minute, or call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.');
+      showError('We couldn’t load the Christmas page just now. Please refresh the page in a minute, or call or text Catherine at <a href="tel:+15044167032">(504) 416-7032</a>.');
     }
   }
   function showError(html) { app.innerHTML = '<div class="err">' + html + '</div>'; }
@@ -522,7 +522,7 @@
       <section class="hello">
         <div class="script">Merry Christmas!</div>
         <h1>The Whole Pack, One House</h1>
-        <p>One big Farnsworth Christmas this year, all together at Cat’s on Louis XIV Street.</p>
+        <p>One big Farnsworth Christmas this year, all together at Catherine’s on Louis XIV Street.</p>
         <p class="nw"><b>${esc(ev.date)} · ${esc(ev.time)}</b></p>
         <img class="pack-art" src="../assets/art/xmas-possum-santa.jpg?v=1" alt="A possum dressed as Santa reading the Who’s Bringing What list, with raccoon elves carrying casseroles and a terrier carrying a present">
       </section>
@@ -576,7 +576,7 @@
         <div class="msgs" id="msgs"></div>
       </section>
 
-      <footer class="foot">Stuck? Call or text Cat at <a href="tel:+15044167032">${esc(ev.phone)}</a> and she’ll fill it in for you.</footer>`;
+      <footer class="foot">Stuck? Call or text Catherine at <a href="tel:+15044167032">${esc(ev.phone)}</a> and she’ll fill it in for you.</footer>`;
     app.querySelectorAll('.fam').forEach(b => b.addEventListener('click', () => go({ h: b.dataset.h })));
     wireBoard();
     wireSanta();
@@ -699,14 +699,14 @@
         </label>
 
         <label class="f">
-          <span>Notes for Cat</span>
-          <em>Only Cat sees this.</em>
+          <span>Notes for Catherine</span>
+          <em>Only Catherine sees this.</em>
           <textarea id="notes" maxlength="1500"></textarea>
         </label>
 
         <div id="err" class="err" hidden></div>
         <button class="btn red block" id="send" type="submit" style="min-height:72px;font-size:23px">Send my RSVP</button>
-        <p class="center muted" style="font-size:16px;margin-top:8px">Stuck? Call or text Cat at <a href="tel:+15044167032">${esc(DATA.event.phone)}</a>.</p>
+        <p class="center muted" style="font-size:16px;margin-top:8px">Stuck? Call or text Catherine at <a href="tel:+15044167032">${esc(DATA.event.phone)}</a>.</p>
       </form>`;
 
     const $ = id => document.getElementById(id);
@@ -755,7 +755,7 @@
         DATA = fix(j.data);
         go({ h: f.id, done: 1 });
       } catch (ex) {
-        err.innerHTML = esc(ex && ex.message && ex.message.length < 140 ? ex.message : 'That didn’t go through.') + ' Please try again, or call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.';
+        err.innerHTML = esc(ex && ex.message && ex.message.length < 140 ? ex.message : 'That didn’t go through.') + ' Please try again, or call or text Catherine at <a href="tel:+15044167032">(504) 416-7032</a>.';
         err.hidden = false;
         btn.disabled = false; btn.textContent = 'Send my RSVP';
       }

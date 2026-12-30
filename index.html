@@ -265,7 +265,7 @@
   <p class="lede">One place for every Farnsworth get-together: dates, birthdays, who’s coming, who’s bringing what, and the photos and movies afterward.</p>
 
   <!-- Missy's update. The words, her photos and the family heart are NOT in this repo: the text is a row in the
-       "Family chalkboard" sheet tab (its When cell starts with "update "), and the pictures are in Cat's Drive. -->
+       "Family chalkboard" sheet tab (its When cell starts with "update "), and the pictures are in Catherine's Drive. -->
   <article class="mu" id="missy">
     <header class="banner">
       <p class="shout">Missy’s heart surgery was a success!</p>
@@ -276,7 +276,7 @@
       </svg>
     </header>
     <div class="story">
-      <div id="mpost" aria-live="polite"><p class="wait">Opening the latest from Cat…</p></div>
+      <div id="mpost" aria-live="polite"><p class="wait">Opening the latest from Catherine…</p></div>
       <div class="prints">
         <img src="https://lh3.googleusercontent.com/d/1INjs1pP7tYCRWTip4WK5YjWLRI9AfJQg=w600" alt="Missy smiling">
         <img src="https://lh3.googleusercontent.com/d/1sxQkSpCuAUJfYIkDvbgynqk_gXKozrQw=w600" alt="Missy and Troy with their arms around each other">
@@ -360,11 +360,11 @@
   <section class="soon past">
     <a class="tile well" href="christmas/">
       <div class="pic"><img class="full" src="assets/art/xmas-pack.jpg?v=1" alt="Dogs, cats, raccoons and possums in Santa hats crowded around one big Christmas dinner table"></div>
-      <div class="body"><h3 class="goldtext">Christmas 2026</h3><p>Friday, Dec 25 at Cat’s house. See Santa’s List and who came.</p></div>
+      <div class="body"><h3 class="goldtext">Christmas 2026</h3><p>Friday, Dec 25 at Catherine’s house. See Santa’s List and who came.</p></div>
     </a>
     <a class="tile well" href="thanksgiving/">
       <div class="pic"><img src="assets/art/tg-poster.jpg" alt="A goofy cartoon turkey in a pilgrim hat giving a thumbs-up and holding a pie"></div>
-      <div class="body"><h3 class="goldtext">Thanksgiving 2026</h3><p>Thursday, Nov 26 at Cat’s house. See the slideshow and who came.</p></div>
+      <div class="body"><h3 class="goldtext">Thanksgiving 2026</h3><p>Thursday, Nov 26 at Catherine’s house. See the slideshow and who came.</p></div>
     </a>
   </section>
 
@@ -430,7 +430,7 @@
 
   <footer class="foot">
     <img src="assets/badge.svg" alt="">
-    <span>Questions? Call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.</span>
+    <span>Questions? Call or text Catherine at <a href="tel:+15044167032">(504) 416-7032</a>.</span>
   </footer>
 </main>
 
@@ -582,7 +582,7 @@
       document.getElementById('cal-list').innerHTML = '<p class="center">The calendar didn’t load just now. Please refresh in a minute.</p>';
       grid.innerHTML = '<p class="center" style="grid-column:1/-1">Photos didn’t load just now. Please refresh in a minute.</p>';
       document.getElementById('cmsgs').innerHTML = '<p class="empty">The chalkboard didn’t load just now. Please refresh in a minute.</p>';
-      if (!MSHOWN) document.getElementById('mpost').innerHTML = '<p class="wait">The update didn’t load just now. Please refresh the page, or call or text Cat at <a href="tel:+15044167032">(504) 416-7032</a>.</p>';
+      if (!MSHOWN) document.getElementById('mpost').innerHTML = '<p class="wait">The update didn’t load just now. Please refresh the page, or call or text Catherine at <a href="tel:+15044167032">(504) 416-7032</a>.</p>';
       document.getElementById('nlist').innerHTML = '<p class="empty">The notes didn’t load just now. Please refresh the page.</p>';
     }
   }
@@ -646,7 +646,7 @@
       nt.value = '';
       st.className = 'nstat ok'; st.textContent = '❤️ Your note is posted.';
     } catch (ex) {
-      st.textContent = 'Your note didn’t post. Please try again, or text it to Cat at (504) 416-7032.';
+      st.textContent = 'Your note didn’t post. Please try again, or text it to Catherine at (504) 416-7032.';
     }
     btn.disabled = false; btn.textContent = 'Post my note';
   });
@@ -727,7 +727,7 @@
       } catch (ex) { failed.push(f.name); }
     }
     renderPhotos();
-    if (failed.length && !okCount) { st.className = 'status bad'; st.textContent = 'Those didn’t go through. Please try again, or text them to Cat.'; }
+    if (failed.length && !okCount) { st.className = 'status bad'; st.textContent = 'Those didn’t go through. Please try again, or text them to Catherine.'; }
     else if (failed.length) { st.className = 'status ok'; st.textContent = '🎉 ' + okCount + ' added! ' + failed.length + ' didn’t go through. Please try those again.'; }
     else { st.className = 'status ok'; st.textContent = '🎉 ' + okCount + (okCount === 1 ? ' photo' : ' photos') + ' added! Scroll up to see ' + (okCount === 1 ? 'it' : 'them') + ' in Family Photos.'; }
   });
